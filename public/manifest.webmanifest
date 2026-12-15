@@ -1,0 +1,17 @@
+{
+  "name": "KonvertFile — Local File Converter",
+  "short_name": "KonvertFile",
+  "description": "Convert images, PDFs, and media locally in your browser without uploading files.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F3",
+  "theme_color": "#EA580C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

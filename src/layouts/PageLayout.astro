@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import InstallBanner from '../components/InstallBanner';
+import type { Lang } from '../data/tools';
+import { getUi } from '../data/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+}
+
+const { title, description, lang = 'en' } = Astro.props;
+const t = getUi(lang);
+const isRtl = lang === 'ar';
+const baseSite = Astro.site ?? 'https://konvertfile.com';
+const canonicalUrl = new URL(Astro.url.pathname, baseSite).toString();
+
+const navLinks = {
+  en: { img: '/en/webp-to-jpg', pdf: '/en/merge-pdf', aud: '/en/mp4-to-mp3' },
+  fr: { img: '/fr/webp-en-jpg', pdf: '/fr/fusionner-pdf', aud: '/fr/mp4-en-mp3' },
+  ar: { img: '/ar/webp-to-jpg', pdf: '/ar/merge-pdf', aud: '/ar/mp4-to-mp3' },
+  ru: { img: '/ru/webp-v-jpg', pdf: '/ru/obedinit-pdf', aud: '/ru/mp4-v-mp3' },
+}[lang];
+---
+
+<html lang={lang} dir={isRtl ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#EA580C" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="bg-[#F5F5F3] text-zinc-900 antialiased min-h-screen flex flex-col">
+    <header class="bg-white border-b border-zinc-200/90">
+      <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-4 text-sm">
+        <a href={lang === 'en' ? '/' : `/${lang}`} class="flex items-center gap-2 font-semibold tracking-tight text-zinc-900 shrink-0">
+          <span class="w-6 h-6 rounded-md bg-orange-600 text-white text-xs flex items-center justify-center font-mono shadow-xs">
+            K
+          </span>
+          KonvertFile
+        </a>
+
+        <div class="flex items-center gap-4 sm:gap-6">
+          <nav class="hidden sm:flex items-center gap-4 text-xs font-medium text-zinc-500">
+            <a href={navLinks.img} class="hover:text-orange-600 transition">{t.navImages}</a>
+            <a href={navLinks.pdf} class="hover:text-rose-600 transition">{t.navPdf}</a>
+            <a href={navLinks.aud} class="hover:text-teal-600 transition">{t.navAudio}</a>
+          </nav>
+
+          <div class="flex items-center gap-2 text-xs font-medium text-zinc-500 border-s border-zinc-200 ps-4">
+            <a href="/en" class={lang === 'en' ? 'text-zinc-900 underline' : 'hover:text-zinc-900'}>EN</a>
+            <a href="/fr" class={lang === 'fr' ? 'text-zinc-900 underline' : 'hover:text-zinc-900'}>FR</a>
+            <a href="/ar" class={lang === 'ar' ? 'text-zinc-900 underline' : 'hover:text-zinc-900'}>AR</a>
+            <a href="/ru" class={lang === 'ru' ? 'text-zinc-900 underline' : 'hover:text-zinc-900'}>RU</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl w-full mx-auto px-4 py-10 flex-1">
+      <slot />
+    </main>
+
+    <InstallBanner client:load lang={lang} />
+
+    <footer class="border-t border-zinc-200 bg-white py-6 px-4 text-xs text-zinc-500">
+      <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <span>{t.footerText}</span>
+        <div class="flex gap-4">
+          <a href="/about" class="hover:text-zinc-900">{t.about}</a>
+          <a href="/privacy" class="hover:text-zinc-900">{t.privacy}</a>
+          <a href="/terms" class="hover:text-zinc-900">{t.terms}</a>
+          <a href="/contact" class="hover:text-zinc-900">{t.contact}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
+  </body>
+</html>

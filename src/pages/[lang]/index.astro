@@ -1,0 +1,84 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { TOOLS, type Lang } from '../../data/tools';
+import { getUi } from '../../data/ui';
+import ImageConverter from '../../components/converters/ImageConverter';
+
+export function getStaticPaths() {
+  return (['en', 'fr', 'ar', 'ru'] as Lang[]).map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }));
+}
+
+const { lang } = Astro.props;
+const t = getUi(lang);
+
+function getCategory(component: string) {
+  if (
+    component === 'pdf-merge' ||
+    component === 'pdf-split' ||
+    component === 'pdf-sign' ||
+    component === 'pdf-edit' ||
+    component === 'images-to-pdf'
+  ) {
+    return { label: 'PDF', badge: 'bg-rose-50 text-rose-700 border-rose-200', border: 'hover:border-rose-400' };
+  }
+  if (component === 'mp4-to-mp3') {
+    return { label: 'AUDIO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
+  }
+  if (component === 'video-to-gif') {
+    return { label: 'VIDEO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
+  }
+  return { label: 'IMAGE', badge: 'bg-orange-50 text-orange-700 border-orange-200', border: 'hover:border-orange-400' };
+}
+---
+
+<PageLayout
+  title={`KonvertFile — ${t.homeTitle}`}
+  description={t.homeSubtitle}
+  lang={lang}
+>
+  <div class="mb-6">
+    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white border border-zinc-200 text-[11px] font-medium text-zinc-600 mb-3">
+      <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+      {t.homeBadge}
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+      {t.homeTitle}
+    </h1>
+    <p class="text-sm text-zinc-500 mt-1">{t.homeSubtitle}</p>
+  </div>
+
+  <ImageConverter client:load defaultFormat="image/jpeg" lang={lang} />
+
+  <section class="mt-12">
+    <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">
+      {t.allConverters} ({TOOLS.length})
+    </h2>
+    <div class="grid sm:grid-cols-3 gap-3.5">
+      {TOOLS.map((tool) => {
+        const cat = getCategory(tool.component);
+        const copy = tool.translations[lang];
+        return (
+          <div class="bg-zinc-200/60 p-1 rounded-xl border border-zinc-300/70">
+            <a
+              href={`/${lang}/${copy.slug}`}
+              class={`bg-white border border-zinc-200 ${cat.border} rounded-lg p-4 transition flex flex-col justify-between h-full group`}
+            >
+              <div class="flex items-center justify-between mb-2.5">
+                <span class={`font-mono text-[10px] font-semibold px-2 py-0.5 rounded border ${cat.badge}`}>
+                  {cat.label}
+                </span>
+                <span class="text-xs text-zinc-300 group-hover:text-zinc-900 transition">→</span>
+              </div>
+              <div class="font-medium text-sm text-zinc-900 group-hover:underline">
+                {copy.h1}
+              </div>
+            </a>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,308 @@
+---
+import '../../styles/global.css';
+import { TOOLS, type Lang } from '../../data/tools';
+import ImageConverter from '../../components/converters/ImageConverter';
+import PdfTools from '../../components/converters/PdfTools';
+import AudioExtractor from '../../components/converters/AudioExtractor';
+import SplitPdf from '../../components/converters/SplitPdf';
+import ImageResizer from '../../components/converters/ImageResizer';
+import VideoToGif from '../../components/converters/VideoToGif';
+import SignPdf from '../../components/converters/SignPdf';
+import PdfEditor from '../../components/converters/PdfEditor';
+import InstallBanner from '../../components/InstallBanner';
+
+export function getStaticPaths() {
+  const langs: Lang[] = ['en', 'fr', 'ar', 'ru'];
+  return TOOLS.flatMap((tool) =>
+    langs.map((lang) => ({
+      params: { lang, slug: tool.translations[lang].slug },
+      props: { tool, lang },
+    }))
+  );
+}
+
+const { tool, lang } = Astro.props;
+const copy = tool.translations[lang];
+const isRtl = lang === 'ar';
+const isWide = tool.component === 'pdf-edit';
+const baseSite = Astro.site ?? 'https://konvertfile.com';
+const canonicalUrl = new URL(Astro.url.pathname, baseSite);
+
+const relatedTools = TOOLS.filter((t) => t.id !== tool.id).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: copy.h1,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (Web Browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: copy.metaDesc,
+      url: canonicalUrl.toString(),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: copy.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+
+const labels = {
+  en: {
+    steps: [
+      'Select or drop your files above.',
+      'Your browser converts them locally in seconds.',
+      'Download individual files or a single ZIP archive.',
+    ],
+    compareTitle: 'Local Browser Conversion vs. Cloud Converters',
+    colFeature: 'Feature',
+    colUs: 'KonvertFile (Local)',
+    colThem: 'Cloud Sites',
+    rows: [
+      ['File Upload Required', 'No (0 bytes uploaded)', 'Yes (uploaded to server)'],
+      ['Privacy', '100% stays on device', 'Stored temporarily on servers'],
+      ['Speed', 'Instant start (no upload wait)', 'Depends on upload speed'],
+      ['Cost & Sign-up', 'Free, no account needed', 'Limits & paid tiers'],
+    ],
+    faqTitle: 'Frequently Asked Questions',
+    moreTitle: 'More local tools',
+  },
+  fr: {
+    steps: [
+      'Sélectionnez ou déposez vos fichiers.',
+      'Votre navigateur les convertit localement.',
+      'Téléchargez chaque fichier ou le dossier ZIP.',
+    ],
+    compareTitle: 'Conversion locale vs Convertisseurs classiques',
+    colFeature: 'Critère',
+    colUs: 'KonvertFile (Local)',
+    colThem: 'Sites Cloud',
+    rows: [
+      ['Envoi sur serveur', 'Non (0 octet envoyé)', 'Oui (fichier envoyé en ligne)'],
+      ['Confidentialité', 'Reste sur votre appareil', 'Stocké sur un serveur tiers'],
+      ['Vitesse', 'Démarrage immédiat', 'Dépend de votre débit montant'],
+      ['Compte & Prix', 'Gratuit sans inscription', 'Limites quotidiennes'],
+    ],
+    faqTitle: 'Questions fréquentes',
+    moreTitle: 'Autres outils locaux',
+  },
+  ar: {
+    steps: [
+      'اختر الملفات أو اسحبها في المربع أعلاه.',
+      'يقوم متصفحك بالتحويل محلياً خلال ثوانٍ.',
+      'قم بتنزيل الملفات مباشرة أو في ملف ZIP واحد.',
+    ],
+    compareTitle: 'التحويل المحلي مقابل مواقع التحويل السحابية',
+    colFeature: 'الميزة',
+    colUs: 'KonvertFile (محلي)',
+    colThem: 'مواقع الرفع السحابية',
+    rows: [
+      ['رفع الملفات للإنترنت', 'لا (0 بايت مرفوع)', 'نعم (يرفع الملف للسيرفر)'],
+      ['الخصوصية', '100% داخل جهازك', 'يُخزن مؤقتاً على خوادم خارجية'],
+      ['السرعة', 'فوري بدون انتظار الرفع', 'يعتمد على سرعة الرفع لديك'],
+      ['الحساب والتكلفة', 'مجاني بدون تسجيل', 'حدود يومية واشتراكات'],
+    ],
+    faqTitle: 'الأسئلة الشائعة',
+    moreTitle: 'أدوات محلية أخرى',
+  },
+  ru: {
+    steps: [
+      'Выберите или перетащите файлы в окно выше.',
+      'Браузер обработает их локально за пару секунд.',
+      'Скачайте файлы по одному или одним ZIP-архивом.',
+    ],
+    compareTitle: 'Локальная обработка в браузере vs Облачные сайты',
+    colFeature: 'Параметр',
+    colUs: 'KonvertFile (Локально)',
+    colThem: 'Обычные сайты',
+    rows: [
+      ['Загрузка в интернет', 'Нет (0 байт отправлено)', 'Да (файл уходит на сервер)'],
+      ['Конфиденциальность', 'Файлы остаются на устройстве', 'Временно хранятся на сервере'],
+      ['Скорость', 'Мгновенный старт', 'Зависит от скорости отдачи'],
+      ['Цена и регистрация', 'Бесплатно, без аккаунта', 'Лимиты и платные тарифы'],
+    ],
+    faqTitle: 'Частые вопросы',
+    moreTitle: 'Другие локальные инструменты',
+  },
+}[lang];
+---
+
+<html lang={lang} dir={isRtl ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#EA580C" />
+    <title>{copy.title}</title>
+    <meta name="description" content={copy.metaDesc} />
+    <link rel="canonical" href={canonicalUrl.toString()} />
+
+    <link rel="alternate" hreflang="en" href={new URL(`/en/${tool.translations.en.slug}`, baseSite).toString()} />
+    <link rel="alternate" hreflang="fr" href={new URL(`/fr/${tool.translations.fr.slug}`, baseSite).toString()} />
+    <link rel="alternate" hreflang="ar" href={new URL(`/ar/${tool.translations.ar.slug}`, baseSite).toString()} />
+    <link rel="alternate" hreflang="ru" href={new URL(`/ru/${tool.translations.ru.slug}`, baseSite).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(`/en/${tool.translations.en.slug}`, baseSite).toString()} />
+
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.metaDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl.toString()} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body class="bg-[#F5F5F3] text-zinc-900 antialiased min-h-screen flex flex-col">
+    <header class="bg-white border-b border-zinc-200/90">
+      <div class={`${isWide ? 'max-w-7xl' : 'max-w-4xl'} mx-auto px-4 h-14 flex items-center justify-between text-sm`}>
+        <a href={lang === 'en' ? '/' : `/${lang}`} class="flex items-center gap-2 font-semibold tracking-tight text-zinc-900">
+          <span class="w-6 h-6 rounded-md bg-orange-600 text-white text-xs flex items-center justify-center font-mono shadow-xs">
+            K
+          </span>
+          KonvertFile
+        </a>
+        <div class="flex items-center gap-3 text-xs font-medium text-zinc-500">
+          <a href={`/en/${tool.translations.en.slug}`} class={lang === 'en' ? 'text-zinc-900 underline' : 'hover:text-zinc-900'}>EN</a>
+          <a href={`/fr/${tool.translations.fr.slug}`} class={lang === 'fr' ? 'text-zinc-900 underline' : 'hover:text-zinc-900'}>FR</a>
+          <a href={`/ar/${tool.translations.ar.slug}`} class={lang === 'ar' ? 'text-zinc-900 underline' : 'hover:text-zinc-900'}>AR</a>
+          <a href={`/ru/${tool.translations.ru.slug}`} class={lang === 'ru' ? 'text-zinc-900 underline' : 'hover:text-zinc-900'}>RU</a>
+        </div>
+      </div>
+    </header>
+
+    <main class={`${isWide ? 'max-w-7xl py-8' : 'max-w-4xl py-10'} w-full mx-auto px-4 flex-1`}>
+      <div class="mb-6">
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
+          {copy.h1}
+        </h1>
+        <p class="text-sm text-zinc-500 mt-1">{copy.subtitle}</p>
+      </div>
+
+      {tool.component === 'image' && (
+        <ImageConverter client:load defaultFormat={tool.defaultTarget} lang={lang} />
+      )}
+      {tool.component === 'image-resize' && (
+        <ImageResizer client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-merge' && (
+        <PdfTools client:load mode="merge" lang={lang} />
+      )}
+      {tool.component === 'pdf-split' && (
+        <SplitPdf client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-sign' && (
+        <SignPdf client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-edit' && (
+        <PdfEditor client:load lang={lang} />
+      )}
+      {tool.component === 'images-to-pdf' && (
+        <PdfTools client:load mode="images-to-pdf" lang={lang} />
+      )}
+      {tool.component === 'mp4-to-mp3' && (
+        <AudioExtractor client:load lang={lang} />
+      )}
+      {tool.component === 'video-to-gif' && (
+        <VideoToGif client:load lang={lang} />
+      )}
+
+      <div class={isWide ? 'max-w-4xl mx-auto' : ''}>
+        <section class="mt-12 bg-white border border-zinc-200 rounded-xl p-6">
+          <h2 class="text-base font-semibold text-zinc-900 mb-2">{copy.answerTitle}</h2>
+          <p class="text-sm text-zinc-600 leading-relaxed">{copy.answerText}</p>
+        </section>
+
+        <section class="mt-6 grid sm:grid-cols-3 gap-3">
+          {labels.steps.map((step, i) => (
+            <div class="bg-white border border-zinc-200 rounded-lg p-4">
+              <div class="font-mono text-xs text-zinc-400 mb-1">0{i + 1}</div>
+              <p class="text-sm text-zinc-700">{step}</p>
+            </div>
+          ))}
+        </section>
+
+        <section class="mt-8 bg-white border border-zinc-200 rounded-xl overflow-hidden">
+          <div class="px-5 py-4 border-b border-zinc-100">
+            <h2 class="text-base font-semibold text-zinc-900">{labels.compareTitle}</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-start">
+              <thead class="bg-zinc-50 text-xs uppercase text-zinc-500 border-b border-zinc-200">
+                <tr>
+                  <th class="px-5 py-3 font-medium text-start">{labels.colFeature}</th>
+                  <th class="px-5 py-3 font-medium text-start text-zinc-900">{labels.colUs}</th>
+                  <th class="px-5 py-3 font-medium text-start">{labels.colThem}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-100">
+                {labels.rows.map(([feat, us, them]) => (
+                  <tr>
+                    <td class="px-5 py-3 font-medium text-zinc-800">{feat}</td>
+                    <td class="px-5 py-3 text-emerald-700 font-medium">{us}</td>
+                    <td class="px-5 py-3 text-zinc-500">{them}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mt-8">
+          <h2 class="text-base font-semibold text-zinc-900 mb-3">{labels.faqTitle}</h2>
+          <div class="space-y-2.5">
+            {copy.faqs.map((faq) => (
+              <div class="bg-white border border-zinc-200 rounded-lg p-4">
+                <h3 class="text-sm font-medium text-zinc-900 mb-1">{faq.q}</h3>
+                <p class="text-sm text-zinc-600">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="mt-10 pt-8 border-t border-zinc-200">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+            {labels.moreTitle}
+          </h2>
+          <div class="grid sm:grid-cols-3 gap-3">
+            {relatedTools.map((rel) => (
+              <a
+                href={`/${lang}/${rel.translations[lang].slug}`}
+                class="bg-white border border-zinc-200 rounded-lg p-3.5 hover:border-zinc-400 transition block"
+              >
+                <div class="text-sm font-medium text-zinc-900">{rel.translations[lang].h1}</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <InstallBanner client:load lang={lang} />
+
+    <footer class="border-t border-zinc-200 bg-white py-6 px-4 text-xs text-zinc-500">
+      <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <span>KonvertFile · 100% client-side file processing</span>
+        <div class="flex gap-4">
+          <a href="/about" class="hover:text-zinc-900">About</a>
+          <a href="/privacy" class="hover:text-zinc-900">Privacy</a>
+          <a href="/terms" class="hover:text-zinc-900">Terms</a>
+          <a href="/contact" class="hover:text-zinc-900">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# KonvertFile
+
+> Free, 100% client-side file converter. All image, PDF, and audio conversions run locally in the user's browser via WebAssembly and HTML5 Canvas with zero server uploads.
+
+## Core Capabilities
+- Image Conversion & Compression: WebP, JPG, PNG, and Apple HEIC (batch processing + ZIP download).
+- PDF Tools: Merge PDFs and convert JPG/PNG/WebP images to PDF locally.
+- Audio Extraction: Extract MP3 audio from MP4/MOV/WebM videos locally via single-threaded FFmpeg WebAssembly.
+
+## Languages
+- English: /en/
+- French: /fr/
+- Arabic: /ar/
+- Russian: /ru
