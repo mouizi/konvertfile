@@ -14,6 +14,33 @@ export function getStaticPaths() {
 const { lang } = Astro.props;
 const t = getUi(lang);
 
+const editorPromo = {
+  en: {
+    badge: 'PRO PDF EDITOR',
+    title: 'Edit existing PDF text directly like Word (Free, No Watermark)',
+    sub: 'Click any sentence in a PDF to rewrite text, change fonts, run OCR, or whiteout locally.',
+    btn: 'Open Text Editor →',
+  },
+  fr: {
+    badge: 'ÉDITEUR PDF PRO',
+    title: 'Modifiez le texte existant d’un PDF comme dans Word (Gratuit)',
+    sub: 'Cliquez sur n’importe quel texte du PDF pour le réécrire, changer la police ou utiliser l’OCR.',
+    btn: 'Ouvrir l’éditeur →',
+  },
+  ar: {
+    badge: 'محرر نصوص PDF',
+    title: 'عدّل نصوص ملف PDF مباشرة مثل برنامج وورد (مجاناً بدون علامة مائية)',
+    sub: 'اضغط على أي نص داخل الـ PDF لتعديله وتغيير الخط والحجم أو استخدام OCR محلياً.',
+    btn: 'افتح محرر النصوص ←',
+  },
+  ru: {
+    badge: 'PRO РЕДАКТОР PDF',
+    title: 'Редактируйте текст внутри PDF как в Word (Бесплатно)',
+    sub: 'Кликните на любой текст в PDF, чтобы переписать его, сменить шрифт или запустить OCR.',
+    btn: 'Открыть редактор →',
+  },
+}[lang];
+
 function getCategory(component: string) {
   if (
     component === 'pdf-merge' ||
@@ -52,7 +79,30 @@ function getCategory(component: string) {
 
   <ImageConverter client:load defaultFormat="image/jpeg" lang={lang} />
 
-  <section class="mt-12">
+  <div class="mt-8 bg-zinc-200/60 p-1 rounded-xl border border-zinc-300/70">
+    <a
+      href="https://editor.konvertfile.com"
+      class="bg-white border border-zinc-200 hover:border-rose-400 rounded-lg p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 transition group"
+    >
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded border bg-rose-50 text-rose-700 border-rose-200">
+            {editorPromo.badge}
+          </span>
+          <span class="text-xs text-zinc-400">editor.konvertfile.com</span>
+        </div>
+        <h2 class="text-sm sm:text-base font-semibold text-zinc-900 group-hover:underline">
+          {editorPromo.title}
+        </h2>
+        <p class="text-xs text-zinc-500 mt-0.5">{editorPromo.sub}</p>
+      </div>
+      <span class="px-4 py-2 bg-rose-600 text-white text-xs font-medium rounded-lg shrink-0">
+        {editorPromo.btn}
+      </span>
+    </a>
+  </div>
+
+  <section class="mt-10">
     <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">
       {t.allConverters} ({TOOLS.length})
     </h2>

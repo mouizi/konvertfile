@@ -72,6 +72,8 @@ const labels = {
     ],
     faqTitle: 'Frequently Asked Questions',
     moreTitle: 'More local tools',
+    proTip: 'Want to click and rewrite existing text inside a PDF like Microsoft Word?',
+    proBtn: 'Open Pro Text Editor →',
   },
   fr: {
     steps: [
@@ -91,6 +93,8 @@ const labels = {
     ],
     faqTitle: 'Questions fréquentes',
     moreTitle: 'Autres outils locaux',
+    proTip: 'Besoin de modifier un texte existant directement dans le PDF comme dans Word ?',
+    proBtn: 'Ouvrir l’éditeur de texte →',
   },
   ar: {
     steps: [
@@ -110,6 +114,8 @@ const labels = {
     ],
     faqTitle: 'الأسئلة الشائعة',
     moreTitle: 'أدوات محلية أخرى',
+    proTip: 'تريد تعديل النصوص الأصلية داخل ملف PDF مباشرة مثل برنامج وورد؟',
+    proBtn: 'افتح محرر النصوص المتقدم ←',
   },
   ru: {
     steps: [
@@ -129,6 +135,8 @@ const labels = {
     ],
     faqTitle: 'Частые вопросы',
     moreTitle: 'Другие локальные инструменты',
+    proTip: 'Нужно кликнуть на существующий текст в PDF и переписать его как в Word?',
+    proBtn: 'Открыть текстовый редактор →',
   },
 }[lang];
 ---
@@ -183,6 +191,18 @@ const labels = {
         </h1>
         <p class="text-sm text-zinc-500 mt-1">{copy.subtitle}</p>
       </div>
+
+      {isWide && (
+        <div class="mb-4 bg-white border border-rose-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm text-zinc-700">{labels.proTip}</span>
+          <a
+            href="https://editor.konvertfile.com"
+            class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium rounded-lg transition shrink-0"
+          >
+            {labels.proBtn}
+          </a>
+        </div>
+      )}
 
       {tool.component === 'image' && (
         <ImageConverter client:load defaultFormat={tool.defaultTarget} lang={lang} />

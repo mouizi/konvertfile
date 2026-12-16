@@ -17,10 +17,10 @@ const baseSite = Astro.site ?? 'https://konvertfile.com';
 const canonicalUrl = new URL(Astro.url.pathname, baseSite).toString();
 
 const navLinks = {
-  en: { img: '/en/webp-to-jpg', pdf: '/en/merge-pdf', aud: '/en/mp4-to-mp3' },
-  fr: { img: '/fr/webp-en-jpg', pdf: '/fr/fusionner-pdf', aud: '/fr/mp4-en-mp3' },
-  ar: { img: '/ar/webp-to-jpg', pdf: '/ar/merge-pdf', aud: '/ar/mp4-to-mp3' },
-  ru: { img: '/ru/webp-v-jpg', pdf: '/ru/obedinit-pdf', aud: '/ru/mp4-v-mp3' },
+  en: { img: '/en/webp-to-jpg', pdf: '/en/merge-pdf', aud: '/en/mp4-to-mp3', ed: 'Text Editor' },
+  fr: { img: '/fr/webp-en-jpg', pdf: '/fr/fusionner-pdf', aud: '/fr/mp4-en-mp3', ed: 'Éditeur PDF' },
+  ar: { img: '/ar/webp-to-jpg', pdf: '/ar/merge-pdf', aud: '/ar/mp4-to-mp3', ed: 'محرر النصوص' },
+  ru: { img: '/ru/webp-v-jpg', pdf: '/ru/obedinit-pdf', aud: '/ru/mp4-v-mp3', ed: 'Редактор PDF' },
 }[lang];
 ---
 
@@ -52,6 +52,7 @@ const navLinks = {
           <nav class="hidden sm:flex items-center gap-4 text-xs font-medium text-zinc-500">
             <a href={navLinks.img} class="hover:text-orange-600 transition">{t.navImages}</a>
             <a href={navLinks.pdf} class="hover:text-rose-600 transition">{t.navPdf}</a>
+            <a href="https://editor.konvertfile.com" class="hover:text-rose-600 transition">{navLinks.ed}</a>
             <a href={navLinks.aud} class="hover:text-teal-600 transition">{t.navAudio}</a>
           </nav>
 
