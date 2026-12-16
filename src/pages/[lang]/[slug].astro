@@ -9,6 +9,11 @@ import ImageResizer from '../../components/converters/ImageResizer';
 import VideoToGif from '../../components/converters/VideoToGif';
 import SignPdf from '../../components/converters/SignPdf';
 import PdfEditor from '../../components/converters/PdfEditor';
+import CompressPdf from '../../components/converters/CompressPdf';
+import RotatePdf from '../../components/converters/RotatePdf';
+import WatermarkPdf from '../../components/converters/WatermarkPdf';
+import ProtectPdf from '../../components/converters/ProtectPdf';
+import OcrPdf from '../../components/converters/OcrPdf';
 import InstallBanner from '../../components/InstallBanner';
 
 export function getStaticPaths() {
@@ -24,7 +29,6 @@ export function getStaticPaths() {
 const { tool, lang } = Astro.props;
 const copy = tool.translations[lang];
 const isRtl = lang === 'ar';
-const isWide = tool.component === 'pdf-edit';
 const baseSite = Astro.site ?? 'https://konvertfile.com';
 const canonicalUrl = new URL(Astro.url.pathname, baseSite);
 
@@ -57,10 +61,10 @@ const labels = {
   en: {
     steps: [
       'Select or drop your files above.',
-      'Your browser converts them locally in seconds.',
+      'Your browser processes them locally in seconds.',
       'Download individual files or a single ZIP archive.',
     ],
-    compareTitle: 'Local Browser Conversion vs. Cloud Converters',
+    compareTitle: 'Local Browser Processing vs. Cloud Sites',
     colFeature: 'Feature',
     colUs: 'KonvertFile (Local)',
     colThem: 'Cloud Sites',
@@ -72,16 +76,14 @@ const labels = {
     ],
     faqTitle: 'Frequently Asked Questions',
     moreTitle: 'More local tools',
-    proTip: 'Want to click and rewrite existing text inside a PDF like Microsoft Word?',
-    proBtn: 'Open Pro Text Editor →',
   },
   fr: {
     steps: [
       'Sélectionnez ou déposez vos fichiers.',
-      'Votre navigateur les convertit localement.',
+      'Votre navigateur les traite localement.',
       'Téléchargez chaque fichier ou le dossier ZIP.',
     ],
-    compareTitle: 'Conversion locale vs Convertisseurs classiques',
+    compareTitle: 'Traitement local vs Sites Cloud',
     colFeature: 'Critère',
     colUs: 'KonvertFile (Local)',
     colThem: 'Sites Cloud',
@@ -93,16 +95,14 @@ const labels = {
     ],
     faqTitle: 'Questions fréquentes',
     moreTitle: 'Autres outils locaux',
-    proTip: 'Besoin de modifier un texte existant directement dans le PDF comme dans Word ?',
-    proBtn: 'Ouvrir l’éditeur de texte →',
   },
   ar: {
     steps: [
       'اختر الملفات أو اسحبها في المربع أعلاه.',
-      'يقوم متصفحك بالتحويل محلياً خلال ثوانٍ.',
+      'يقوم متصفحك بالمعالجة محلياً خلال ثوانٍ.',
       'قم بتنزيل الملفات مباشرة أو في ملف ZIP واحد.',
     ],
-    compareTitle: 'التحويل المحلي مقابل مواقع التحويل السحابية',
+    compareTitle: 'المعالجة المحلية مقابل مواقع الرفع السحابية',
     colFeature: 'الميزة',
     colUs: 'KonvertFile (محلي)',
     colThem: 'مواقع الرفع السحابية',
@@ -114,8 +114,6 @@ const labels = {
     ],
     faqTitle: 'الأسئلة الشائعة',
     moreTitle: 'أدوات محلية أخرى',
-    proTip: 'تريد تعديل النصوص الأصلية داخل ملف PDF مباشرة مثل برنامج وورد؟',
-    proBtn: 'افتح محرر النصوص المتقدم ←',
   },
   ru: {
     steps: [
@@ -135,8 +133,6 @@ const labels = {
     ],
     faqTitle: 'Частые вопросы',
     moreTitle: 'Другие локальные инструменты',
-    proTip: 'Нужно кликнуть на существующий текст в PDF и переписать его как в Word?',
-    proBtn: 'Открыть текстовый редактор →',
   },
 }[lang];
 ---
@@ -168,7 +164,7 @@ const labels = {
 
   <body class="bg-[#F5F5F3] text-zinc-900 antialiased min-h-screen flex flex-col">
     <header class="bg-white border-b border-zinc-200/90">
-      <div class={`${isWide ? 'max-w-7xl' : 'max-w-4xl'} mx-auto px-4 h-14 flex items-center justify-between text-sm`}>
+      <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between text-sm">
         <a href={lang === 'en' ? '/' : `/${lang}`} class="flex items-center gap-2 font-semibold tracking-tight text-zinc-900">
           <span class="w-6 h-6 rounded-md bg-orange-600 text-white text-xs flex items-center justify-center font-mono shadow-xs">
             K
@@ -184,25 +180,13 @@ const labels = {
       </div>
     </header>
 
-    <main class={`${isWide ? 'max-w-7xl py-8' : 'max-w-4xl py-10'} w-full mx-auto px-4 flex-1`}>
+    <main class="max-w-4xl py-10 w-full mx-auto px-4 flex-1">
       <div class="mb-6">
         <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900">
           {copy.h1}
         </h1>
         <p class="text-sm text-zinc-500 mt-1">{copy.subtitle}</p>
       </div>
-
-      {isWide && (
-        <div class="mb-4 bg-white border border-rose-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <span class="text-xs sm:text-sm text-zinc-700">{labels.proTip}</span>
-          <a
-            href="https://editor.konvertfile.com"
-            class="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium rounded-lg transition shrink-0"
-          >
-            {labels.proBtn}
-          </a>
-        </div>
-      )}
 
       {tool.component === 'image' && (
         <ImageConverter client:load defaultFormat={tool.defaultTarget} lang={lang} />
@@ -222,6 +206,21 @@ const labels = {
       {tool.component === 'pdf-edit' && (
         <PdfEditor client:load lang={lang} />
       )}
+      {tool.component === 'pdf-compress' && (
+        <CompressPdf client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-rotate' && (
+        <RotatePdf client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-watermark' && (
+        <WatermarkPdf client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-protect' && (
+        <ProtectPdf client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-ocr' && (
+        <OcrPdf client:load lang={lang} />
+      )}
       {tool.component === 'images-to-pdf' && (
         <PdfTools client:load mode="images-to-pdf" lang={lang} />
       )}
@@ -232,75 +231,73 @@ const labels = {
         <VideoToGif client:load lang={lang} />
       )}
 
-      <div class={isWide ? 'max-w-4xl mx-auto' : ''}>
-        <section class="mt-12 bg-white border border-zinc-200 rounded-xl p-6">
-          <h2 class="text-base font-semibold text-zinc-900 mb-2">{copy.answerTitle}</h2>
-          <p class="text-sm text-zinc-600 leading-relaxed">{copy.answerText}</p>
-        </section>
+      <section class="mt-12 bg-white border border-zinc-200 rounded-xl p-6">
+        <h2 class="text-base font-semibold text-zinc-900 mb-2">{copy.answerTitle}</h2>
+        <p class="text-sm text-zinc-600 leading-relaxed">{copy.answerText}</p>
+      </section>
 
-        <section class="mt-6 grid sm:grid-cols-3 gap-3">
-          {labels.steps.map((step, i) => (
+      <section class="mt-6 grid sm:grid-cols-3 gap-3">
+        {labels.steps.map((step, i) => (
+          <div class="bg-white border border-zinc-200 rounded-lg p-4">
+            <div class="font-mono text-xs text-zinc-400 mb-1">0{i + 1}</div>
+            <p class="text-sm text-zinc-700">{step}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="mt-8 bg-white border border-zinc-200 rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-zinc-100">
+          <h2 class="text-base font-semibold text-zinc-900">{labels.compareTitle}</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-start">
+            <thead class="bg-zinc-50 text-xs uppercase text-zinc-500 border-b border-zinc-200">
+              <tr>
+                <th class="px-5 py-3 font-medium text-start">{labels.colFeature}</th>
+                <th class="px-5 py-3 font-medium text-start text-zinc-900">{labels.colUs}</th>
+                <th class="px-5 py-3 font-medium text-start">{labels.colThem}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-100">
+              {labels.rows.map(([feat, us, them]) => (
+                <tr>
+                  <td class="px-5 py-3 font-medium text-zinc-800">{feat}</td>
+                  <td class="px-5 py-3 text-emerald-700 font-medium">{us}</td>
+                  <td class="px-5 py-3 text-zinc-500">{them}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mt-8">
+        <h2 class="text-base font-semibold text-zinc-900 mb-3">{labels.faqTitle}</h2>
+        <div class="space-y-2.5">
+          {copy.faqs.map((faq) => (
             <div class="bg-white border border-zinc-200 rounded-lg p-4">
-              <div class="font-mono text-xs text-zinc-400 mb-1">0{i + 1}</div>
-              <p class="text-sm text-zinc-700">{step}</p>
+              <h3 class="text-sm font-medium text-zinc-900 mb-1">{faq.q}</h3>
+              <p class="text-sm text-zinc-600">{faq.a}</p>
             </div>
           ))}
-        </section>
+        </div>
+      </section>
 
-        <section class="mt-8 bg-white border border-zinc-200 rounded-xl overflow-hidden">
-          <div class="px-5 py-4 border-b border-zinc-100">
-            <h2 class="text-base font-semibold text-zinc-900">{labels.compareTitle}</h2>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-start">
-              <thead class="bg-zinc-50 text-xs uppercase text-zinc-500 border-b border-zinc-200">
-                <tr>
-                  <th class="px-5 py-3 font-medium text-start">{labels.colFeature}</th>
-                  <th class="px-5 py-3 font-medium text-start text-zinc-900">{labels.colUs}</th>
-                  <th class="px-5 py-3 font-medium text-start">{labels.colThem}</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-zinc-100">
-                {labels.rows.map(([feat, us, them]) => (
-                  <tr>
-                    <td class="px-5 py-3 font-medium text-zinc-800">{feat}</td>
-                    <td class="px-5 py-3 text-emerald-700 font-medium">{us}</td>
-                    <td class="px-5 py-3 text-zinc-500">{them}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="mt-8">
-          <h2 class="text-base font-semibold text-zinc-900 mb-3">{labels.faqTitle}</h2>
-          <div class="space-y-2.5">
-            {copy.faqs.map((faq) => (
-              <div class="bg-white border border-zinc-200 rounded-lg p-4">
-                <h3 class="text-sm font-medium text-zinc-900 mb-1">{faq.q}</h3>
-                <p class="text-sm text-zinc-600">{faq.a}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section class="mt-10 pt-8 border-t border-zinc-200">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
-            {labels.moreTitle}
-          </h2>
-          <div class="grid sm:grid-cols-3 gap-3">
-            {relatedTools.map((rel) => (
-              <a
-                href={`/${lang}/${rel.translations[lang].slug}`}
-                class="bg-white border border-zinc-200 rounded-lg p-3.5 hover:border-zinc-400 transition block"
-              >
-                <div class="text-sm font-medium text-zinc-900">{rel.translations[lang].h1}</div>
-              </a>
-            ))}
-          </div>
-        </section>
-      </div>
+      <section class="mt-10 pt-8 border-t border-zinc-200">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+          {labels.moreTitle}
+        </h2>
+        <div class="grid sm:grid-cols-3 gap-3">
+          {relatedTools.map((rel) => (
+            <a
+              href={`/${lang}/${rel.translations[lang].slug}`}
+              class="bg-white border border-zinc-200 rounded-lg p-3.5 hover:border-zinc-400 transition block"
+            >
+              <div class="text-sm font-medium text-zinc-900">{rel.translations[lang].h1}</div>
+            </a>
+          ))}
+        </div>
+      </section>
     </main>
 
     <InstallBanner client:load lang={lang} />

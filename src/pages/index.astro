@@ -13,9 +13,16 @@ function getCategory(component: string) {
     component === 'pdf-split' ||
     component === 'pdf-sign' ||
     component === 'pdf-edit' ||
+    component === 'pdf-compress' ||
+    component === 'pdf-rotate' ||
+    component === 'pdf-watermark' ||
+    component === 'pdf-protect' ||
     component === 'images-to-pdf'
   ) {
     return { label: 'PDF', badge: 'bg-rose-50 text-rose-700 border-rose-200', border: 'hover:border-rose-400' };
+  }
+  if (component === 'pdf-ocr') {
+    return { label: 'OCR', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
   }
   if (component === 'mp4-to-mp3') {
     return { label: 'AUDIO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
@@ -61,7 +68,7 @@ function getCategory(component: string) {
           Edit existing PDF text directly like Word (Free, No Watermark)
         </h2>
         <p class="text-xs text-zinc-500 mt-0.5">
-          Click any sentence in a PDF to rewrite text, change fonts, run OCR, or whiteout locally.
+          Click any sentence in a PDF to rewrite text, find &amp; replace, reorder pages, run OCR, or whiteout locally.
         </p>
       </div>
       <span class="px-4 py-2 bg-rose-600 text-white text-xs font-medium rounded-lg shrink-0">
@@ -81,7 +88,7 @@ function getCategory(component: string) {
         return (
           <div class="bg-zinc-200/60 p-1 rounded-xl border border-zinc-300/70">
             <a
-              href={`/en/${copy.slug}`}
+              href={tool.component === 'pdf-edit' ? 'https://editor.konvertfile.com' : `/en/${copy.slug}`}
               class={`bg-white border border-zinc-200 ${cat.border} rounded-lg p-4 transition flex flex-col justify-between h-full group`}
             >
               <div class="flex items-center justify-between mb-2.5">
