@@ -18,7 +18,7 @@ const canonicalUrl = new URL(Astro.url.pathname, baseSite).toString();
 const homeBase = lang === 'en' ? '/' : `/${lang}`;
 
 const navText = {
-  en: { img: 'Images', pdf: 'PDF', media: 'Audio & Video', ocr: 'OCR', ed: 'Text Editor' },
+  en: { img: 'Images', pdf: 'PDF', media: 'Audio & Video', ocr: 'OCR', ed: 'PDF Editor' },
   fr: { img: 'Images', pdf: 'PDF', media: 'Audio & Vidéo', ocr: 'OCR', ed: 'Éditeur PDF' },
   ar: { img: 'الصور', pdf: 'PDF', media: 'صوت وفيديو', ocr: 'OCR', ed: 'محرر النصوص' },
   ru: { img: 'Картинки', pdf: 'PDF', media: 'Аудио и видео', ocr: 'OCR', ed: 'Редактор' },

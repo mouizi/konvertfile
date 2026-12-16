@@ -5,7 +5,7 @@ import type { Lang } from '../../data/tools';
 
 const TXT: Record<Lang, { title: string; sub: string; btn: string }> = {
   en: {
-    title: 'Word-Style In-Place PDF Text Editor',
+    title: 'Word-Style In-Place PDF PDF Editor',
     sub: 'Edit existing PDF text, change fonts, find & replace, reorder pages, redact, and sign 100% locally.',
     btn: 'Open KonvertFile PDF Editor',
   },
