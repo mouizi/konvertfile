@@ -15,12 +15,13 @@ const t = getUi(lang);
 const isRtl = lang === 'ar';
 const baseSite = Astro.site ?? 'https://konvertfile.com';
 const canonicalUrl = new URL(Astro.url.pathname, baseSite).toString();
+const homeBase = lang === 'en' ? '/' : `/${lang}`;
 
-const navLinks = {
-  en: { img: '/en/webp-to-jpg', pdf: '/en/merge-pdf', aud: '/en/mp4-to-mp3', ed: 'Text Editor' },
-  fr: { img: '/fr/webp-en-jpg', pdf: '/fr/fusionner-pdf', aud: '/fr/mp4-en-mp3', ed: 'Éditeur PDF' },
-  ar: { img: '/ar/webp-to-jpg', pdf: '/ar/merge-pdf', aud: '/ar/mp4-to-mp3', ed: 'محرر النصوص' },
-  ru: { img: '/ru/webp-v-jpg', pdf: '/ru/obedinit-pdf', aud: '/ru/mp4-v-mp3', ed: 'Редактор PDF' },
+const navText = {
+  en: { img: 'Images', pdf: 'PDF', media: 'Audio & Video', ocr: 'OCR', ed: 'Text Editor' },
+  fr: { img: 'Images', pdf: 'PDF', media: 'Audio & Vidéo', ocr: 'OCR', ed: 'Éditeur PDF' },
+  ar: { img: 'الصور', pdf: 'PDF', media: 'صوت وفيديو', ocr: 'OCR', ed: 'محرر النصوص' },
+  ru: { img: 'Картинки', pdf: 'PDF', media: 'Аудио и видео', ocr: 'OCR', ed: 'Редактор' },
 }[lang];
 ---
 
@@ -41,19 +42,20 @@ const navLinks = {
   <body class="bg-[#F5F5F3] text-zinc-900 antialiased min-h-screen flex flex-col">
     <header class="bg-white border-b border-zinc-200/90">
       <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-4 text-sm">
-        <a href={lang === 'en' ? '/' : `/${lang}`} class="flex items-center gap-2 font-semibold tracking-tight text-zinc-900 shrink-0">
+        <a href={homeBase} class="flex items-center gap-2 font-semibold tracking-tight text-zinc-900 shrink-0">
           <span class="w-6 h-6 rounded-md bg-orange-600 text-white text-xs flex items-center justify-center font-mono shadow-xs">
             K
           </span>
           KonvertFile
         </a>
 
-        <div class="flex items-center gap-4 sm:gap-6">
-          <nav class="hidden sm:flex items-center gap-4 text-xs font-medium text-zinc-500">
-            <a href={navLinks.img} class="hover:text-orange-600 transition">{t.navImages}</a>
-            <a href={navLinks.pdf} class="hover:text-rose-600 transition">{t.navPdf}</a>
-            <a href="https://editor.konvertfile.com" class="hover:text-rose-600 transition">{navLinks.ed}</a>
-            <a href={navLinks.aud} class="hover:text-teal-600 transition">{t.navAudio}</a>
+        <div class="flex items-center gap-4 sm:gap-5">
+          <nav class="hidden md:flex items-center gap-4 text-xs font-medium text-zinc-500">
+            <a href={`${homeBase}?cat=pdf`} class="hover:text-rose-600 transition">{navText.pdf}</a>
+            <a href={`${homeBase}?cat=image`} class="hover:text-orange-600 transition">{navText.img}</a>
+            <a href={`${homeBase}?cat=media`} class="hover:text-teal-600 transition">{navText.media}</a>
+            <a href={`${homeBase}?cat=ocr`} class="hover:text-teal-600 transition">{navText.ocr}</a>
+            <a href="https://editor.konvertfile.com" class="text-rose-600 hover:text-rose-700 font-semibold transition">{navText.ed}</a>
           </nav>
 
           <div class="flex items-center gap-2 text-xs font-medium text-zinc-500 border-s border-zinc-200 ps-4">

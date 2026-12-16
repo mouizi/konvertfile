@@ -77,7 +77,7 @@ function getCategory(component: string) {
     </a>
   </div>
 
-  <section class="mt-10">
+  <section id="tools-section" class="mt-10">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
         {t.allConverters} ({TOOLS.length})
@@ -129,17 +129,26 @@ function getCategory(component: string) {
   </section>
 
   <script is:inline>
-    document.querySelectorAll('.cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-        document.querySelectorAll('.cat-btn').forEach((b) => {
-          b.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition';
-        });
-        btn.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-white border border-zinc-900 cursor-pointer transition';
-        document.querySelectorAll('.tool-card').forEach((card) => {
-          card.style.display = (filter === 'all' || card.getAttribute('data-cat') === filter) ? '' : 'none';
-        });
+    function applyCatFilter(filter) {
+      const target = document.querySelector(`.cat-btn[data-filter="${filter}"]`);
+      if (!target) return;
+      document.querySelectorAll('.cat-btn').forEach((b) => {
+        b.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition';
       });
+      target.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-white border border-zinc-900 cursor-pointer transition';
+      document.querySelectorAll('.tool-card').forEach((card) => {
+        card.style.display = (filter === 'all' || card.getAttribute('data-cat') === filter) ? '' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyCatFilter(btn.getAttribute('data-filter')));
     });
+
+    const initialCat = new URLSearchParams(window.location.search).get('cat');
+    if (initialCat) {
+      applyCatFilter(initialCat);
+      document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' });
+    }
   </script>
 </PageLayout>
