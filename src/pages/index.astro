@@ -19,18 +19,18 @@ function getCategory(component: string) {
     component === 'pdf-protect' ||
     component === 'images-to-pdf'
   ) {
-    return { label: 'PDF', badge: 'bg-rose-50 text-rose-700 border-rose-200', border: 'hover:border-rose-400' };
+    return { group: 'pdf', label: 'PDF', badge: 'bg-rose-50 text-rose-700 border-rose-200', border: 'hover:border-rose-400' };
   }
   if (component === 'pdf-ocr') {
-    return { label: 'OCR', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
+    return { group: 'ocr', label: 'OCR', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
   }
   if (component === 'mp4-to-mp3') {
-    return { label: 'AUDIO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
+    return { group: 'media', label: 'AUDIO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
   }
   if (component === 'video-to-gif') {
-    return { label: 'VIDEO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
+    return { group: 'media', label: 'VIDEO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
   }
-  return { label: 'IMAGE', badge: 'bg-orange-50 text-orange-700 border-orange-200', border: 'hover:border-orange-400' };
+  return { group: 'image', label: 'IMAGE', badge: 'bg-orange-50 text-orange-700 border-orange-200', border: 'hover:border-orange-400' };
 }
 ---
 
@@ -78,15 +78,36 @@ function getCategory(component: string) {
   </div>
 
   <section class="mt-10">
-    <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">
-      {t.allConverters} ({TOOLS.length})
-    </h2>
-    <div class="grid sm:grid-cols-3 gap-3.5">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        {t.allConverters} ({TOOLS.length})
+      </h2>
+
+      <div id="cat-tabs" class="flex flex-wrap gap-1.5">
+        <button type="button" data-filter="all" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-white border border-zinc-900 cursor-pointer transition">
+          All ({TOOLS.length})
+        </button>
+        <button type="button" data-filter="pdf" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
+          PDF (9)
+        </button>
+        <button type="button" data-filter="image" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
+          Images (7)
+        </button>
+        <button type="button" data-filter="media" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
+          Audio &amp; Video (2)
+        </button>
+        <button type="button" data-filter="ocr" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
+          OCR (1)
+        </button>
+      </div>
+    </div>
+
+    <div id="tools-grid" class="grid sm:grid-cols-3 gap-3.5">
       {TOOLS.map((tool) => {
         const cat = getCategory(tool.component);
         const copy = tool.translations.en;
         return (
-          <div class="bg-zinc-200/60 p-1 rounded-xl border border-zinc-300/70">
+          <div data-cat={cat.group} class="tool-card bg-zinc-200/60 p-1 rounded-xl border border-zinc-300/70">
             <a
               href={tool.component === 'pdf-edit' ? 'https://editor.konvertfile.com' : `/en/${copy.slug}`}
               class={`bg-white border border-zinc-200 ${cat.border} rounded-lg p-4 transition flex flex-col justify-between h-full group`}
@@ -106,4 +127,19 @@ function getCategory(component: string) {
       })}
     </div>
   </section>
+
+  <script is:inline>
+    document.querySelectorAll('.cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          b.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition';
+        });
+        btn.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-white border border-zinc-900 cursor-pointer transition';
+        document.querySelectorAll('.tool-card').forEach((card) => {
+          card.style.display = (filter === 'all' || card.getAttribute('data-cat') === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
 </PageLayout>
