@@ -17,6 +17,11 @@ function getCategory(component: string) {
     component === 'pdf-rotate' ||
     component === 'pdf-watermark' ||
     component === 'pdf-protect' ||
+    component === 'pdf-to-images' ||
+    component === 'pdf-to-text' ||
+    component === 'pdf-to-word' ||
+    component === 'pdf-to-ppt' ||
+    component === 'pdf-to-excel' ||
     component === 'images-to-pdf'
   ) {
     return { group: 'pdf', label: 'PDF', badge: 'bg-rose-50 text-rose-700 border-rose-200', border: 'hover:border-rose-400' };
@@ -88,7 +93,7 @@ function getCategory(component: string) {
           All ({TOOLS.length})
         </button>
         <button type="button" data-filter="pdf" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
-          PDF (9)
+          PDF (14)
         </button>
         <button type="button" data-filter="image" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
           Images (7)

@@ -14,6 +14,11 @@ import RotatePdf from '../../components/converters/RotatePdf';
 import WatermarkPdf from '../../components/converters/WatermarkPdf';
 import ProtectPdf from '../../components/converters/ProtectPdf';
 import OcrPdf from '../../components/converters/OcrPdf';
+import PdfToImages from '../../components/converters/PdfToImages';
+import PdfToText from '../../components/converters/PdfToText';
+import PdfToWord from '../../components/converters/PdfToWord';
+import PdfToPpt from '../../components/converters/PdfToPpt';
+import PdfToExcel from '../../components/converters/PdfToExcel';
 import InstallBanner from '../../components/InstallBanner';
 
 export function getStaticPaths() {
@@ -61,8 +66,8 @@ const jsonLd = {
 const navText = {
   en: { img: 'Images', pdf: 'PDF', media: 'Audio & Video', ocr: 'OCR', ed: 'PDF Editor' },
   fr: { img: 'Images', pdf: 'PDF', media: 'Audio & Vidéo', ocr: 'OCR', ed: 'Éditeur PDF' },
-  ar: { img: 'الصور', pdf: 'PDF', media: 'صوت وفيديو', ocr: 'OCR', ed: 'محرر النصوص' },
-  ru: { img: 'Картинки', pdf: 'PDF', media: 'Аудио и видео', ocr: 'OCR', ed: 'Редактор' },
+  ar: { img: 'الصور', pdf: 'PDF', media: 'صوت وفيديو', ocr: 'OCR', ed: 'محرر PDF' },
+  ru: { img: 'Картинки', pdf: 'PDF', media: 'Аудио и видео', ocr: 'OCR', ed: 'Редактор PDF' },
 }[lang];
 
 const labels = {
@@ -239,6 +244,21 @@ const labels = {
       )}
       {tool.component === 'pdf-ocr' && (
         <OcrPdf client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-to-images' && (
+        <PdfToImages client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-to-text' && (
+        <PdfToText client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-to-word' && (
+        <PdfToWord client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-to-ppt' && (
+        <PdfToPpt client:load lang={lang} />
+      )}
+      {tool.component === 'pdf-to-excel' && (
+        <PdfToExcel client:load lang={lang} />
       )}
       {tool.component === 'images-to-pdf' && (
         <PdfTools client:load mode="images-to-pdf" lang={lang} />

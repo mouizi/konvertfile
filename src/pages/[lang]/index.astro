@@ -31,7 +31,7 @@ const editorPromo = {
     badge: 'محرر نصوص PDF',
     title: 'عدّل نصوص ملف PDF مباشرة مثل برنامج وورد (مجاناً بدون علامة مائية)',
     sub: 'اضغط على أي نص داخل الـ PDF لتعديله واستبدال الكلمات وترتيب الصفحات محلياً.',
-    btn: 'افتح محرر النصوص ←',
+    btn: 'افتح محرر PDF ←',
   },
   ru: {
     badge: 'PRO РЕДАКТОР PDF',
@@ -58,6 +58,11 @@ function getCategory(component: string) {
     component === 'pdf-rotate' ||
     component === 'pdf-watermark' ||
     component === 'pdf-protect' ||
+    component === 'pdf-to-images' ||
+    component === 'pdf-to-text' ||
+    component === 'pdf-to-word' ||
+    component === 'pdf-to-ppt' ||
+    component === 'pdf-to-excel' ||
     component === 'images-to-pdf'
   ) {
     return { group: 'pdf', label: 'PDF', badge: 'bg-rose-50 text-rose-700 border-rose-200', border: 'hover:border-rose-400' };
@@ -127,7 +132,7 @@ function getCategory(component: string) {
           {catLabels.all} ({TOOLS.length})
         </button>
         <button type="button" data-filter="pdf" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
-          {catLabels.pdf} (9)
+          {catLabels.pdf} (14)
         </button>
         <button type="button" data-filter="image" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
           {catLabels.image} (7)
