@@ -44,7 +44,7 @@ function getCategory(component: string) {
   description={t.homeSubtitle}
   lang={lang}
 >
-  <div class="mb-6">
+  <div class="mb-5 sm:mb-6">
     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white border border-zinc-200 text-[11px] font-medium text-zinc-600 mb-3">
       <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
       {t.homeBadge}
@@ -57,10 +57,10 @@ function getCategory(component: string) {
 
   <ImageConverter client:load defaultFormat="image/jpeg" lang={lang} />
 
-  <div class="mt-8 bg-zinc-200/60 p-1 rounded-xl border border-zinc-300/70">
+  <div class="mt-6 sm:mt-8 bg-zinc-200/60 p-1 rounded-xl border border-zinc-300/70">
     <a
       href="https://editor.konvertfile.com"
-      class="bg-white border border-zinc-200 hover:border-rose-400 rounded-lg p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 transition group"
+      class="bg-white border border-zinc-200 hover:border-rose-400 rounded-lg p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 transition group"
     >
       <div>
         <div class="flex items-center gap-2 mb-1">
@@ -76,38 +76,38 @@ function getCategory(component: string) {
           Click any sentence in a PDF to rewrite text, find &amp; replace, reorder pages, run OCR, or whiteout locally.
         </p>
       </div>
-      <span class="px-4 py-2 bg-rose-600 text-white text-xs font-medium rounded-lg shrink-0">
+      <span class="w-full sm:w-auto text-center px-4 py-2 bg-rose-600 text-white text-xs font-medium rounded-lg shrink-0">
         Open PDF Editor →
       </span>
     </a>
   </div>
 
-  <section id="tools-section" class="mt-10">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+  <section id="tools-section" class="mt-9 sm:mt-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
       <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
         {t.allConverters} ({TOOLS.length})
       </h2>
 
-      <div id="cat-tabs" class="flex flex-wrap gap-1.5">
-        <button type="button" data-filter="all" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-white border border-zinc-900 cursor-pointer transition">
+      <div id="cat-tabs" class="flex flex-nowrap sm:flex-wrap overflow-x-auto gap-1.5 pb-1">
+        <button type="button" data-filter="all" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-white border border-zinc-900 cursor-pointer transition shrink-0">
           All ({TOOLS.length})
         </button>
-        <button type="button" data-filter="pdf" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
+        <button type="button" data-filter="pdf" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
           PDF (14)
         </button>
-        <button type="button" data-filter="image" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
+        <button type="button" data-filter="image" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
           Images (7)
         </button>
-        <button type="button" data-filter="media" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
+        <button type="button" data-filter="media" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
           Audio &amp; Video (2)
         </button>
-        <button type="button" data-filter="ocr" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition">
+        <button type="button" data-filter="ocr" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
           OCR (1)
         </button>
       </div>
     </div>
 
-    <div id="tools-grid" class="grid sm:grid-cols-3 gap-3.5">
+    <div id="tools-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
       {TOOLS.map((tool) => {
         const cat = getCategory(tool.component);
         const copy = tool.translations.en;
@@ -115,15 +115,15 @@ function getCategory(component: string) {
           <div data-cat={cat.group} class="tool-card bg-zinc-200/60 p-1 rounded-xl border border-zinc-300/70">
             <a
               href={tool.component === 'pdf-edit' ? 'https://editor.konvertfile.com' : `/en/${copy.slug}`}
-              class={`bg-white border border-zinc-200 ${cat.border} rounded-lg p-4 transition flex flex-col justify-between h-full group`}
+              class={`bg-white border border-zinc-200 ${cat.border} rounded-lg p-3 sm:p-4 transition flex flex-col justify-between h-full group`}
             >
-              <div class="flex items-center justify-between mb-2.5">
+              <div class="flex items-center justify-between mb-2">
                 <span class={`font-mono text-[10px] font-semibold px-2 py-0.5 rounded border ${cat.badge}`}>
                   {cat.label}
                 </span>
                 <span class="text-xs text-zinc-300 group-hover:text-zinc-900 transition">→</span>
               </div>
-              <div class="font-medium text-sm text-zinc-900 group-hover:underline">
+              <div class="font-medium text-xs sm:text-sm text-zinc-900 group-hover:underline leading-snug">
                 {copy.h1}
               </div>
             </a>
@@ -138,9 +138,9 @@ function getCategory(component: string) {
       const target = document.querySelector(`.cat-btn[data-filter="${filter}"]`);
       if (!target) return;
       document.querySelectorAll('.cat-btn').forEach((b) => {
-        b.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition';
+        b.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0';
       });
-      target.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-white border border-zinc-900 cursor-pointer transition';
+      target.className = 'cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 text-white border border-zinc-900 cursor-pointer transition shrink-0';
       document.querySelectorAll('.tool-card').forEach((card) => {
         card.style.display = (filter === 'all' || card.getAttribute('data-cat') === filter) ? '' : 'none';
       });
