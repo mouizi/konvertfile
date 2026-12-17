@@ -11,4 +11,21 @@
 - English: /en/
 - French: /fr/
 - Arabic: /ar/
-- Russian: /ru
+- Russian: /ru# KonvertFile
+
+> Free, 100% client-side file converter and PDF toolkit. All image, PDF, OCR, audio, and video conversions run locally in the user's browser via WebAssembly and HTML5 Canvas with zero server uploads.
+
+## Core Tools (konvertfile.com)
+- Image Tools: WebP to JPG, HEIC to JPG (iPhone), PNG to WebP, JPG to PNG, PNG to JPG, WebP to PNG, Batch Image Resizer (with ZIP download).
+- PDF Tools: Merge PDF, Split PDF, Sign PDF (+ transparent PNG signature maker), Compress PDF, Rotate PDF, Watermark PDF (supports EN/FR/AR/RU), AES-256 Password Protect PDF, PDF to JPG/PNG, PDF to Text (.txt), PDF to Word (.docx), PDF to PowerPoint (.pptx), PDF to Excel/CSV (.xlsx/.csv), JPG to PDF.
+- OCR Scanner: Extract text from scanned PDFs and photos in English, French, Arabic, and Russian.
+- Audio & Video: MP4 to MP3 audio extractor, Video to GIF converter.
+
+## In-Place PDF Text Editor (editor.konvertfile.com)
+- Full browser-local PDF text editor: click and rewrite existing PDF text, Find & Replace across all pages, reorder/rotate/delete pages, add images/signatures, draw freehand, redact, and run OCR with zero watermarks.
+
+## Languages
+- English: https://konvertfile.com/en/
+- French: https://konvertfile.com/fr/
+- Arabic: https://konvertfile.com/ar/
+- Russian: https://konvertfile.com/ru/

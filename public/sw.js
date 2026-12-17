@@ -1,4 +1,4 @@
-const CACHE_NAME = 'KonvertFile-v1';
+const CACHE_NAME = 'konvertfile-v2';
 const PRECACHE = ['/', '/manifest.webmanifest', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {

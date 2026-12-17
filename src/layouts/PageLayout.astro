@@ -16,6 +16,7 @@ const isRtl = lang === 'ar';
 const baseSite = Astro.site ?? 'https://konvertfile.com';
 const canonicalUrl = new URL(Astro.url.pathname, baseSite).toString();
 const homeBase = lang === 'en' ? '/' : `/${lang}`;
+const isHome = ['/', '/en', '/en/', '/fr', '/fr/', '/ar', '/ar/', '/ru', '/ru/'].includes(Astro.url.pathname);
 
 const navText = {
   en: { img: 'Images', pdf: 'PDF', media: 'Audio & Video', ocr: 'OCR', ed: 'PDF Editor' },
@@ -35,9 +36,21 @@ const navText = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+
+    {isHome && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL('/en/', baseSite).toString()} />
+        <link rel="alternate" hreflang="fr" href={new URL('/fr/', baseSite).toString()} />
+        <link rel="alternate" hreflang="ar" href={new URL('/ar/', baseSite).toString()} />
+        <link rel="alternate" hreflang="ru" href={new URL('/ru/', baseSite).toString()} />
+        <link rel="alternate" hreflang="x-default" href={new URL('/', baseSite).toString()} />
+      </>
+    )}
+
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
   </head>
   <body class="bg-[#F5F5F3] text-zinc-900 antialiased min-h-screen flex flex-col">
     <header class="bg-white border-b border-zinc-200/90">
@@ -67,7 +80,6 @@ const navText = {
         </div>
       </div>
 
-      <!-- Mobile Quick Navigation Bar -->
       <nav class="md:hidden border-t border-zinc-100 px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-medium text-zinc-600">
         <a href={`${homeBase}?cat=pdf`} class="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200 shrink-0">{navText.pdf}</a>
         <a href={`${homeBase}?cat=image`} class="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200 shrink-0">{navText.img}</a>
