@@ -18,7 +18,7 @@ const TXT: Record<Lang, {
 }> = {
   en: {
     select: 'Select PDF file',
-    hint: 'Reduce PDF size locally — 0 bytes uploaded',
+    hint: 'Reduce PDF size locally - 0 bytes uploaded',
     level: 'Compression',
     balanced: 'Balanced (Recommended)',
     strong: 'Strong (Smallest size)',
@@ -51,7 +51,7 @@ const TXT: Record<Lang, {
   },
   ru: {
     select: 'Выбрать PDF файл',
-    hint: 'Сжатие PDF локально — без загрузки на сервер',
+    hint: 'Сжатие PDF локально - без загрузки на сервер',
     level: 'Сжатие',
     balanced: 'Сбалансированное',
     strong: 'Сильное (Мин. размер)',

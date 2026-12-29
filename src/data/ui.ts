@@ -110,7 +110,7 @@ export const UI_TEXT: Record<Lang, {
     renderGifBtn: 'Converting...',
     downloadGif: 'Download GIF',
     installTitle: 'Install KonvertFile',
-    installSub: 'Use offline on PC & mobile — free',
+    installSub: 'Use offline on PC & mobile - free',
     installIos: 'Tap Share ↑ then "Add to Home Screen"',
     installBtn: 'Install App',
     laterBtn: 'Later',

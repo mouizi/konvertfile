@@ -38,7 +38,7 @@ const TXT: Record<Lang, {
     addLogo: 'Add logo',
     dlPng: 'Download PNG (1024px)',
     dlSvg: 'Download SVG',
-    permanent: 'Static QR code — never expires, no tracking',
+    permanent: 'Static QR code - never expires, no tracking',
   },
   fr: {
     tabUrl: 'Lien / Texte',
@@ -55,7 +55,7 @@ const TXT: Record<Lang, {
     addLogo: 'Ajouter un logo',
     dlPng: 'Télécharger PNG',
     dlSvg: 'Télécharger SVG',
-    permanent: 'QR statique permanent — n’expire jamais',
+    permanent: 'QR statique permanent - n’expire jamais',
   },
   ar: {
     tabUrl: 'رابط / نص',
@@ -72,7 +72,7 @@ const TXT: Record<Lang, {
     addLogo: 'إضافة شعار',
     dlPng: 'تنزيل PNG',
     dlSvg: 'تنزيل SVG',
-    permanent: 'رمز QR ثابت ودائم — لا تنتهي صلاحيته أبداً',
+    permanent: 'رمز QR ثابت ودائم - لا تنتهي صلاحيته أبداً',
   },
   ru: {
     tabUrl: 'Ссылка / Текст',
@@ -89,7 +89,7 @@ const TXT: Record<Lang, {
     addLogo: 'Добавить лого',
     dlPng: 'Скачать PNG',
     dlSvg: 'Скачать SVG',
-    permanent: 'Статический QR-код — работает вечно, без срока действия',
+    permanent: 'Статический QR-код - работает вечно, без срока действия',
   },
 };
 

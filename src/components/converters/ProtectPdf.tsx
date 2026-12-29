@@ -16,7 +16,7 @@ const TXT: Record<Lang, {
 }> = {
   en: {
     select: 'Select PDF file',
-    hint: 'Encrypt PDF with AES-256 password locally — password never sent anywhere',
+    hint: 'Encrypt PDF with AES-256 password locally - password never sent anywhere',
     pwLabel: 'Password to open PDF',
     pwPlaceholder: 'Enter a strong password...',
     allowPrint: 'Allow printing',
@@ -49,7 +49,7 @@ const TXT: Record<Lang, {
   },
   ru: {
     select: 'Выбрать PDF файл',
-    hint: 'Локальное шифрование PDF (AES-256) — пароль не покидает устройство',
+    hint: 'Локальное шифрование PDF (AES-256) - пароль не покидает устройство',
     pwLabel: 'Пароль для открытия PDF',
     pwPlaceholder: 'Введите надёжный пароль...',
     allowPrint: 'Разрешить печать',

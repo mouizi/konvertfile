@@ -29,7 +29,7 @@ const TXT: Record<Lang, {
 }> = {
   en: {
     select: 'Select photo',
-    hint: 'Remove photo backgrounds locally using AI (MODNet) — 0 bytes uploaded',
+    hint: 'Remove photo backgrounds locally using AI (MODNet) - 0 bytes uploaded',
     bgLabel: 'Background',
     transparent: 'Transparent',
     white: 'White',
@@ -39,7 +39,7 @@ const TXT: Record<Lang, {
   },
   fr: {
     select: 'Choisir une photo',
-    hint: 'Supprimez l’arrière-plan par IA localement — 0 octet envoyé',
+    hint: 'Supprimez l’arrière-plan par IA localement - 0 octet envoyé',
     bgLabel: 'Arrière-plan',
     transparent: 'Transparent',
     white: 'Blanc',
@@ -59,7 +59,7 @@ const TXT: Record<Lang, {
   },
   ru: {
     select: 'Выбрать фото',
-    hint: 'Удаление фона с помощью ИИ локально — без загрузки на сервер',
+    hint: 'Удаление фона с помощью ИИ локально - без загрузки на сервер',
     bgLabel: 'Фон',
     transparent: 'Прозрачный',
     white: 'Белый',

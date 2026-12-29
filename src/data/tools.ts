@@ -21,7 +21,7 @@ export interface ToolDef {
   component:
     | 'image'
     | 'image-resize'
-    | 'bg-remover'
+    | 'bg-remove'
     | 'qr-generator'
     | 'pdf-merge'
     | 'pdf-split'
@@ -111,12 +111,12 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'webp-to-jpg',
-        title: 'WebP to JPG Converter — 100% Private & Free',
+        title: 'WebP to JPG Converter - 100% Private & Free',
         metaDesc: 'Convert WebP images to JPG locally in your browser. Batch convert with ZIP download and zero uploads.',
         h1: 'Convert WebP to JPG',
         subtitle: 'Instant local conversion. Your files never leave your device.',
         answerTitle: 'How can I convert WebP to JPG without uploading my images?',
-        answerText: 'KonvertFile converts WebP files to standard JPG directly inside your browser using the HTML5 Canvas engine. Because nothing is uploaded to a remote server, conversion is instant and private—even for batch photos.',
+        answerText: 'KonvertFile converts WebP files to standard JPG directly inside your browser using the HTML5 Canvas engine. Because nothing is uploaded to a remote server, conversion is instant and private-even for batch photos.',
         faqs: defaultFaqs.en,
       },
       fr: {
@@ -134,14 +134,14 @@ export const TOOLS: ToolDef[] = [
         title: 'تحويل صور WebP إلى JPG مجاناً وبخصوصية تامة',
         metaDesc: 'حوّل صور WebP إلى JPG فوراً داخل متصفحك بدون رفع الملفات لأي سيرفر.',
         h1: 'تحويل WebP إلى JPG',
-        subtitle: 'تحويل فوري وآمن 100% — ملفاتك لا تغادر جهازك أبداً.',
+        subtitle: 'تحويل فوري وآمن 100% - ملفاتك لا تغادر جهازك أبداً.',
         answerTitle: 'كيف أحول صور WebP إلى JPG بدون رفعها على الإنترنت؟',
         answerText: 'يقوم KonvertFile بتحويل صور WebP إلى صيغة JPG مباشرة داخل متصفحك بدون رفع أي ملفات، مما يمنحك سرعة فورية وخصوصية كاملة.',
         faqs: defaultFaqs.ar,
       },
       ru: {
         slug: 'webp-v-jpg',
-        title: 'Конвертер WebP в JPG — Бесплатно и без загрузки на сервер',
+        title: 'Конвертер WebP в JPG - Бесплатно и без загрузки на сервер',
         metaDesc: 'Преобразуйте изображения WebP в JPG прямо в браузере. Пакетная конвертация и скачивание в ZIP.',
         h1: 'Конвертировать WebP в JPG',
         subtitle: 'Мгновенная локальная конвертация. Ваши файлы не отправляются в сеть.',
@@ -158,7 +158,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'heic-to-jpg',
-        title: 'HEIC to JPG Converter — Convert iPhone Photos Privately',
+        title: 'HEIC to JPG Converter - Convert iPhone Photos Privately',
         metaDesc: 'Convert Apple HEIC photos to JPG locally in your browser with batch ZIP download.',
         h1: 'Convert HEIC to JPG',
         subtitle: 'Convert iPhone photos instantly with zero uploads.',
@@ -168,7 +168,7 @@ export const TOOLS: ToolDef[] = [
       },
       fr: {
         slug: 'heic-en-jpg',
-        title: 'Convertir HEIC en JPG Gratuitement — Photos iPhone',
+        title: 'Convertir HEIC en JPG Gratuitement - Photos iPhone',
         metaDesc: 'Convertissez vos photos iPhone HEIC en JPG directement dans le navigateur.',
         h1: 'Convertir HEIC en JPG',
         subtitle: 'Conversion rapide de photos iPhone directement sur votre appareil.',
@@ -188,7 +188,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'heic-v-jpg',
-        title: 'Конвертер HEIC в JPG — Фото с iPhone бесплатно',
+        title: 'Конвертер HEIC в JPG - Фото с iPhone бесплатно',
         metaDesc: 'Переведите фото Apple HEIC в JPG прямо в браузере без программ и отправки в облако.',
         h1: 'Конвертировать HEIC в JPG',
         subtitle: 'Быстрая конвертация фото с iPhone прямо на вашем устройстве.',
@@ -205,7 +205,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'png-to-webp',
-        title: 'PNG to WebP Converter — Compress & Convert Locally',
+        title: 'PNG to WebP Converter - Compress & Convert Locally',
         metaDesc: 'Convert PNG to lightweight WebP images locally in your browser.',
         h1: 'Convert PNG to WebP',
         subtitle: 'Shrink image sizes for faster websites without uploading anything.',
@@ -235,7 +235,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'png-v-webp',
-        title: 'Конвертер PNG в WebP — Сжатие картинок для сайта',
+        title: 'Конвертер PNG в WebP - Сжатие картинок для сайта',
         metaDesc: 'Конвертируйте и сжимайте изображения PNG в лёгкий формат WebP локально в браузере.',
         h1: 'Конвертировать PNG в WebP',
         subtitle: 'Уменьшите вес картинок для ускорения сайта без загрузки на сервер.',
@@ -252,7 +252,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'jpg-to-png',
-        title: 'JPG to PNG Converter — Free & Local',
+        title: 'JPG to PNG Converter - Free & Local',
         metaDesc: 'Convert JPG images to lossless PNG format directly in your browser.',
         h1: 'Convert JPG to PNG',
         subtitle: 'Instant lossless PNG conversion with zero server uploads.',
@@ -282,7 +282,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'jpg-v-png',
-        title: 'Конвертер JPG в PNG — Бесплатно и без потерь',
+        title: 'Конвертер JPG в PNG - Бесплатно и без потерь',
         metaDesc: 'Переведите изображения JPG в формат PNG без сжатия прямо в браузере.',
         h1: 'Конвертировать JPG в PNG',
         subtitle: 'Мгновенное сохранение в PNG без отправки файлов в интернет.',
@@ -299,7 +299,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'png-to-jpg',
-        title: 'PNG to JPG Converter — Shrink & Convert Online',
+        title: 'PNG to JPG Converter - Shrink & Convert Online',
         metaDesc: 'Convert heavy PNG files into lightweight JPG images locally with adjustable quality.',
         h1: 'Convert PNG to JPG',
         subtitle: 'Reduce image size dramatically with custom quality control.',
@@ -329,7 +329,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'png-v-jpg',
-        title: 'Конвертер PNG в JPG — Уменьшить размер фото',
+        title: 'Конвертер PNG в JPG - Уменьшить размер фото',
         metaDesc: 'Переведите тяжёлые файлы PNG в лёгкий JPG с настройкой качества прямо в браузере.',
         h1: 'Конвертировать PNG в JPG',
         subtitle: 'Сильно уменьшите размер файла с удобным ползунком качества.',
@@ -346,7 +346,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'webp-to-png',
-        title: 'WebP to PNG Converter — Preserve Transparency',
+        title: 'WebP to PNG Converter - Preserve Transparency',
         metaDesc: 'Convert WebP images to PNG while keeping transparent backgrounds intact.',
         h1: 'Convert WebP to PNG',
         subtitle: 'Keep transparent backgrounds and convert locally in seconds.',
@@ -376,7 +376,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'webp-v-png',
-        title: 'Конвертер WebP в PNG — Сохраняя прозрачность',
+        title: 'Конвертер WebP в PNG - Сохраняя прозрачность',
         metaDesc: 'Конвертируйте изображения WebP в PNG с сохранением прозрачного фона.',
         h1: 'Конвертировать WebP в PNG',
         subtitle: 'Сохраните прозрачный фон и переведите файлы локально за секунды.',
@@ -392,7 +392,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'merge-pdf',
-        title: 'Merge PDF Files Online — 100% Private & Local',
+        title: 'Merge PDF Files Online - 100% Private & Local',
         metaDesc: 'Combine multiple PDF files in your browser without uploading sensitive documents.',
         h1: 'Merge PDF Files',
         subtitle: 'Combine and reorder PDFs locally. Confidential documents stay on your device.',
@@ -422,7 +422,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'obedinit-pdf',
-        title: 'Объединить PDF онлайн — Бесплатно и без загрузки',
+        title: 'Объединить PDF онлайн - Бесплатно и без загрузки',
         metaDesc: 'Соедините несколько PDF-файлов в один прямо в браузере без отправки документов в облако.',
         h1: 'Объединить PDF файлы',
         subtitle: 'Соберите и упорядочьте PDF локально. Конфиденциальные документы не покидают устройство.',
@@ -438,7 +438,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'jpg-to-pdf',
-        title: 'JPG to PDF Converter — Free & Local',
+        title: 'JPG to PDF Converter - Free & Local',
         metaDesc: 'Turn JPG, PNG, and WebP images into a single PDF document locally.',
         h1: 'Convert JPG to PDF',
         subtitle: 'Combine photos or scans into one PDF directly in your browser.',
@@ -468,7 +468,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'jpg-v-pdf',
-        title: 'Конвертер JPG в PDF — Собрать фото в один PDF',
+        title: 'Конвертер JPG в PDF - Собрать фото в один PDF',
         metaDesc: 'Объедините фотографии JPG, PNG и WebP в один PDF-документ локально в браузере.',
         h1: 'Конвертировать JPG в PDF',
         subtitle: 'Соберите фото или сканы документов в один PDF без загрузки на сайт.',
@@ -484,12 +484,12 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'mp4-to-mp3',
-        title: 'MP4 to MP3 Converter — Extract Audio Locally',
+        title: 'MP4 to MP3 Converter - Extract Audio Locally',
         metaDesc: 'Extract high-quality MP3 audio from MP4 videos without uploading large video files.',
         h1: 'Convert MP4 to MP3',
         subtitle: 'Extract audio from any video directly in your browser.',
         answerTitle: 'How can you convert MP4 to MP3 without uploading a large video?',
-        answerText: 'KonvertFile loads a lightweight WebAssembly FFmpeg engine in your browser to strip the video stream and encode high-quality MP3 audio locally—saving both bandwidth and upload wait time.',
+        answerText: 'KonvertFile loads a lightweight WebAssembly FFmpeg engine in your browser to strip the video stream and encode high-quality MP3 audio locally-saving both bandwidth and upload wait time.',
         faqs: defaultFaqs.en,
       },
       fr: {
@@ -514,7 +514,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'mp4-v-mp3',
-        title: 'Конвертер MP4 в MP3 — Извлечь звук из видео',
+        title: 'Конвертер MP4 в MP3 - Извлечь звук из видео',
         metaDesc: 'Вырежьте аудиодорожку MP3 из видео MP4 прямо в браузере без загрузки тяжёлых файлов.',
         h1: 'Конвертировать MP4 в MP3',
         subtitle: 'Извлекайте звук из любых видео локально на вашем устройстве.',
@@ -530,7 +530,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'split-pdf',
-        title: 'Split PDF Online — Extract Pages Locally & Free',
+        title: 'Split PDF Online - Extract Pages Locally & Free',
         metaDesc: 'Extract specific pages or ranges from any PDF directly in your browser without uploading.',
         h1: 'Split PDF Files',
         subtitle: 'Extract exact pages locally. Confidential PDFs stay on your device.',
@@ -560,7 +560,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'razdelit-pdf',
-        title: 'Разделить PDF онлайн — Извлечь страницы бесплатно',
+        title: 'Разделить PDF онлайн - Извлечь страницы бесплатно',
         metaDesc: 'Вырежьте нужные страницы или диапазоны из PDF-документа локально в браузере.',
         h1: 'Разделить PDF файл',
         subtitle: 'Извлекайте нужные страницы на своём устройстве без загрузки в сеть.',
@@ -576,7 +576,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'resize-image',
-        title: 'Resize Images Online — Free Batch Image Resizer',
+        title: 'Resize Images Online - Free Batch Image Resizer',
         metaDesc: 'Resize JPG, PNG, and WebP images to exact pixel dimensions locally in your browser.',
         h1: 'Resize Images',
         subtitle: 'Change image width and height locally with aspect-ratio lock and ZIP download.',
@@ -606,7 +606,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'izmenit-razmer-foto',
-        title: 'Изменить размер фото онлайн — Бесплатно и пакетно',
+        title: 'Изменить размер фото онлайн - Бесплатно и пакетно',
         metaDesc: 'Меняйте ширину и высоту изображений JPG, PNG и WebP в пикселях прямо в браузере.',
         h1: 'Изменить размер фото',
         subtitle: 'Пакетное изменение размеров с сохранением пропорций и выгрузкой в ZIP.',
@@ -622,7 +622,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'video-to-gif',
-        title: 'Video to GIF Converter — MP4 to GIF Locally',
+        title: 'Video to GIF Converter - MP4 to GIF Locally',
         metaDesc: 'Turn MP4, MOV, and WebM clips into animated GIFs locally in your browser.',
         h1: 'Convert Video to GIF',
         subtitle: 'Create animated GIFs from short clips with custom FPS and width.',
@@ -652,7 +652,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'video-v-gif',
-        title: 'Конвертер видео в GIF — MP4 в GIF локально',
+        title: 'Конвертер видео в GIF - MP4 в GIF локально',
         metaDesc: 'Превратите короткие видео MP4, MOV и WebM в анимацию GIF прямо в браузере.',
         h1: 'Конвертировать видео в GIF',
         subtitle: 'Создавайте GIF-анимации с настройкой FPS и ширины без загрузки видео.',
@@ -668,7 +668,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'sign-pdf',
-        title: 'Sign PDF Online Free — Draw or Type Signature Locally',
+        title: 'Sign PDF Online Free - Draw or Type Signature Locally',
         metaDesc: 'Sign PDF documents and create transparent PNG signatures (for Word & Docs) 100% locally in your browser.',
         h1: 'Sign PDF & Create Signature',
         subtitle: 'Draw or type your signature, place it on any PDF page, or export PNG for Word.',
@@ -698,7 +698,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'podpisat-pdf',
-        title: 'Подписать PDF онлайн бесплатно — Без загрузки файла',
+        title: 'Подписать PDF онлайн бесплатно - Без загрузки файла',
         metaDesc: 'Поставьте подпись на PDF-документ локально в браузере или скачайте PNG-подпись для Word.',
         h1: 'Подписать PDF файл',
         subtitle: 'Нарисуйте или введите подпись, поставьте на нужную страницу PDF или скачайте PNG для Word.',
@@ -714,7 +714,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'edit-pdf',
-        title: 'Free PDF Editor Online — Edit PDF Text Like Word',
+        title: 'Free PDF Editor Online - Edit PDF Text Like Word',
         metaDesc: 'Edit existing PDF text, replace words, reorder pages, redact, and sign 100% free with no watermarks.',
         h1: 'Edit PDF Free (Word-Style)',
         subtitle: 'Click and edit existing PDF text, find & replace, reorder pages, and download free.',
@@ -734,7 +734,7 @@ export const TOOLS: ToolDef[] = [
       },
       ar: {
         slug: 'edit-pdf',
-        title: 'تعديل ملفات PDF مجاناً — مثل برنامج وورد بدون علامة مائية',
+        title: 'تعديل ملفات PDF مجاناً - مثل برنامج وورد بدون علامة مائية',
         metaDesc: 'عدّل النصوص الأصلية داخل ملفات PDF، استبدل الكلمات، ورتب الصفحات مجاناً بدون رفع.',
         h1: 'تعديل ملفات PDF مجاناً',
         subtitle: 'عدّل نصوص PDF مباشرة، استبدل الكلمات ورتّب الصفحات مجاناً.',
@@ -744,7 +744,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'redaktirovat-pdf',
-        title: 'Бесплатный редактор PDF онлайн — Как в Word',
+        title: 'Бесплатный редактор PDF онлайн - Как в Word',
         metaDesc: 'Редактируйте текст внутри PDF, делайте замену слов и переставляйте страницы без водяных знаков.',
         h1: 'Редактировать PDF бесплатно',
         subtitle: 'Меняйте текст прямо внутри PDF, переставляйте страницы и скачивайте бесплатно.',
@@ -760,12 +760,12 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'compress-pdf',
-        title: 'Compress PDF Online Free — Shrink PDF Size Locally',
+        title: 'Compress PDF Online Free - Shrink PDF Size Locally',
         metaDesc: 'Reduce PDF file size in seconds without losing readability or uploading documents to a server.',
         h1: 'Compress PDF Files',
         subtitle: 'Shrink large PDFs for email and portals directly inside your browser.',
         answerTitle: 'How do I compress a PDF without uploading it to a website?',
-        answerText: 'KonvertFile offers Balanced, Strong, and Lossless compression presets that run locally in your browser—shrinking large scanned or photo-heavy PDFs cleanly without uploading sensitive documents.',
+        answerText: 'KonvertFile offers Balanced, Strong, and Lossless compression presets that run locally in your browser-shrinking large scanned or photo-heavy PDFs cleanly without uploading sensitive documents.',
         faqs: defaultFaqs.en,
       },
       fr: {
@@ -790,12 +790,12 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'szhat-pdf',
-        title: 'Сжать PDF онлайн бесплатно — Уменьшить размер файла',
+        title: 'Сжать PDF онлайн бесплатно - Уменьшить размер файла',
         metaDesc: 'Уменьшите вес PDF-документа для отправки по почте прямо в браузере без загрузки на сервер.',
         h1: 'Сжать PDF файл',
-        subtitle: 'Уменьшайте размер PDF локально — сбалансированное, сильное сжатие или без потерь.',
+        subtitle: 'Уменьшайте размер PDF локально - сбалансированное, сильное сжатие или без потерь.',
         answerTitle: 'Как сжать тяжёлый PDF без загрузки на сторонний сервер?',
-        answerText: 'KonvertFile сжимает страницы PDF прямо на вашем устройстве — выберите сбалансированный или сильный режим и сразу скачайте облегчённый файл.',
+        answerText: 'KonvertFile сжимает страницы PDF прямо на вашем устройстве - выберите сбалансированный или сильный режим и сразу скачайте облегчённый файл.',
         faqs: defaultFaqs.ru,
       },
     },
@@ -806,7 +806,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'rotate-pdf',
-        title: 'Rotate PDF Pages Online Free — Save Permanently',
+        title: 'Rotate PDF Pages Online Free - Save Permanently',
         metaDesc: 'Rotate sideways or upside-down PDF pages 90°, 180°, or 270° and save permanently in your browser.',
         h1: 'Rotate PDF Pages',
         subtitle: 'Fix sideways scans permanently with live preview and zero uploads.',
@@ -816,7 +816,7 @@ export const TOOLS: ToolDef[] = [
       },
       fr: {
         slug: 'pivoter-pdf',
-        title: 'Pivoter un PDF Gratuitement — Enregistrer l’orientation',
+        title: 'Pivoter un PDF Gratuitement - Enregistrer l’orientation',
         metaDesc: 'Tournez les pages d’un PDF à 90° ou 180° et enregistrez-le définitivement dans votre navigateur.',
         h1: 'Pivoter un PDF',
         subtitle: 'Corrigez l’orientation de vos scans localement avec aperçu en direct.',
@@ -836,7 +836,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'povernut-pdf',
-        title: 'Повернуть PDF онлайн бесплатно — Сохранить ориентацию',
+        title: 'Повернуть PDF онлайн бесплатно - Сохранить ориентацию',
         metaDesc: 'Поверните перевёрнутые страницы PDF на 90° или 180° и сохраните файл навсегда в браузере.',
         h1: 'Повернуть страницы PDF',
         subtitle: 'Исправьте перевёрнутые сканы с предпросмотром и без отправки на сервер.',
@@ -852,12 +852,12 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'watermark-pdf',
-        title: 'Add Watermark to PDF Free — Text & Tiled Stamps',
+        title: 'Add Watermark to PDF Free - Text & Tiled Stamps',
         metaDesc: 'Stamp custom text watermarks onto PDF pages locally with opacity, color, and tiled options.',
         h1: 'Add Watermark to PDF',
         subtitle: 'Protect documents with diagonal or tiled text watermarks locally.',
         answerTitle: 'Can I add an Arabic, Russian, French, or English watermark to a PDF?',
-        answerText: 'Yes. KonvertFile renders watermarks cleanly via high-resolution canvas, so any language—including Arabic, Russian Cyrillic, and French accents—is stamped crisply across your PDF pages.',
+        answerText: 'Yes. KonvertFile renders watermarks cleanly via high-resolution canvas, so any language-including Arabic, Russian Cyrillic, and French accents-is stamped crisply across your PDF pages.',
         faqs: defaultFaqs.en,
       },
       fr: {
@@ -898,7 +898,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'protect-pdf',
-        title: 'Password Protect PDF Online — AES-256 Local Encryption',
+        title: 'Password Protect PDF Online - AES-256 Local Encryption',
         metaDesc: 'Lock any PDF with an AES-256 password locally in your browser. Your password and file never leave your device.',
         h1: 'Password Protect PDF',
         subtitle: 'Encrypt confidential PDFs with AES-256 inside your browser.',
@@ -921,19 +921,19 @@ export const TOOLS: ToolDef[] = [
         title: 'حماية ملف PDF بكلمة مرور مجاناً (تشفير AES-256 محلي)',
         metaDesc: 'اقفل ملفات PDF السرية بكلمة مرور قوية محلياً داخل متصفحك بدون رفع الملف.',
         h1: 'حماية PDF بكلمة مرور',
-        subtitle: 'تشفير AES-256 آمن 100% — كلمة مرورك وملفك لا يغادران جهازك.',
+        subtitle: 'تشفير AES-256 آمن 100% - كلمة مرورك وملفك لا يغادران جهازك.',
         answerTitle: 'هل من الآمن وضع كلمة مرور لملف PDF عبر المتصفح؟',
         answerText: 'نعم، في KonvertFile يتم تشفير الملف بتقنية AES-256 محلياً بالكامل داخل جهازك ولا يتم إرسال كلمة السر عبر الإنترنت.',
         faqs: defaultFaqs.ar,
       },
       ru: {
         slug: 'zashhitit-pdf',
-        title: 'Защитить PDF паролем онлайн — Локальное шифрование AES-256',
+        title: 'Защитить PDF паролем онлайн - Локальное шифрование AES-256',
         metaDesc: 'Зашифруйте PDF паролем (AES-256) прямо в браузере без отправки файла и пароля на сервер.',
         h1: 'Защитить PDF паролем',
         subtitle: 'Надёжное шифрование AES-256 прямо на вашем устройстве.',
         answerTitle: 'Безопасно ли ставить пароль на PDF через браузер?',
-        answerText: 'В KonvertFile шифрование AES-256 выполняется локально через Web Crypto API — ни файл, ни ваш пароль не передаются в сеть.',
+        answerText: 'В KonvertFile шифрование AES-256 выполняется локально через Web Crypto API - ни файл, ни ваш пароль не передаются в сеть.',
         faqs: defaultFaqs.ru,
       },
     },
@@ -944,7 +944,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'ocr-pdf',
-        title: 'Free OCR PDF & Image to Text — English, French, Arabic, Russian',
+        title: 'Free OCR PDF & Image to Text - English, French, Arabic, Russian',
         metaDesc: 'Extract editable text from scanned PDFs, screenshots, and photos locally in your browser using Tesseract OCR.',
         h1: 'OCR Scanner (PDF & Image to Text)',
         subtitle: 'Extract text from scanned PDFs and photos in EN, FR, AR, or RU locally.',
@@ -974,12 +974,12 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'ocr-pdf',
-        title: 'Распознавание текста (OCR) PDF и фото — Бесплатно онлайн',
+        title: 'Распознавание текста (OCR) PDF и фото - Бесплатно онлайн',
         metaDesc: 'Извлеките редактируемый текст со сканов PDF и фотографий на русском, английском и других языках локально.',
         h1: 'OCR сканер (PDF и фото в текст)',
         subtitle: 'Распознавание текста локально в браузере (RU, EN, FR, AR).',
         answerTitle: 'Как распознать русский текст со скана PDF или картинки?',
-        answerText: 'Загрузите PDF или изображение, выберите русский язык и запустите OCR — готовый текст можно сразу скопировать или скачать в .txt.',
+        answerText: 'Загрузите PDF или изображение, выберите русский язык и запустите OCR - готовый текст можно сразу скопировать или скачать в .txt.',
         faqs: defaultFaqs.ru,
       },
     },
@@ -990,7 +990,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'pdf-to-jpg',
-        title: 'PDF to JPG & PNG Converter — High Resolution & Free',
+        title: 'PDF to JPG & PNG Converter - High Resolution & Free',
         metaDesc: 'Convert PDF pages into crisp JPG or PNG images locally in your browser with batch ZIP download.',
         h1: 'Convert PDF to JPG / PNG',
         subtitle: 'Export every PDF page as an image locally with ZIP download.',
@@ -1020,12 +1020,12 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'pdf-v-jpg',
-        title: 'Конвертер PDF в JPG и PNG — Бесплатно и без загрузки',
+        title: 'Конвертер PDF в JPG и PNG - Бесплатно и без загрузки',
         metaDesc: 'Преобразуйте страницы PDF в качественные картинки JPG или PNG локально с выгрузкой в ZIP.',
         h1: 'Конвертировать PDF в JPG / PNG',
         subtitle: 'Сохраняйте каждую страницу PDF в виде картинки прямо в браузере.',
         answerTitle: 'Как перевести PDF в картинки JPG без отправки на сайт?',
-        answerText: 'Выберите PDF, формат JPG или PNG и нажмите «Конвертировать» — страницы можно скачать по одной или общим ZIP-архивом.',
+        answerText: 'Выберите PDF, формат JPG или PNG и нажмите «Конвертировать» - страницы можно скачать по одной или общим ZIP-архивом.',
         faqs: defaultFaqs.ru,
       },
     },
@@ -1036,7 +1036,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'pdf-to-text',
-        title: 'PDF to Text Converter — Extract Plain Text (.txt) Free',
+        title: 'PDF to Text Converter - Extract Plain Text (.txt) Free',
         metaDesc: 'Extract all text from PDF files into a clean .txt document in under 1 second locally.',
         h1: 'Convert PDF to Text',
         subtitle: 'Copy or download all text from any PDF instantly in your browser.',
@@ -1066,12 +1066,12 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'pdf-v-tekst',
-        title: 'Конвертер PDF в текст (.txt) — Бесплатно онлайн',
+        title: 'Конвертер PDF в текст (.txt) - Бесплатно онлайн',
         metaDesc: 'Быстро извлеките весь текст из PDF в простой текстовый файл .txt локально в браузере.',
         h1: 'Конвертировать PDF в текст',
         subtitle: 'Скопируйте или скачайте текст из PDF в .txt за 1 секунду.',
         answerTitle: 'Как вытащить весь текст из PDF в файл .txt?',
-        answerText: 'Выберите PDF и нажмите «Извлечь текст» — KonvertFile мгновенно считает текстовый слой локально без отправки файла на сервер.',
+        answerText: 'Выберите PDF и нажмите «Извлечь текст» - KonvertFile мгновенно считает текстовый слой локально без отправки файла на сервер.',
         faqs: defaultFaqs.ru,
       },
     },
@@ -1082,12 +1082,12 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'pdf-to-word',
-        title: 'PDF to Word (.docx) Converter — Free & Local',
+        title: 'PDF to Word (.docx) Converter - Free & Local',
         metaDesc: 'Convert PDF documents into editable Microsoft Word (.docx) files locally in your browser.',
         h1: 'Convert PDF to Word (.docx)',
         subtitle: 'Turn PDFs into editable Word documents without uploading anything.',
         answerTitle: 'Can I convert a PDF to Word (.docx) without uploading private documents?',
-        answerText: 'Yes. KonvertFile extracts text lines and paragraphs locally in your browser and builds a standard .docx file using the docx engine—with automatic image fallback for scanned pages.',
+        answerText: 'Yes. KonvertFile extracts text lines and paragraphs locally in your browser and builds a standard .docx file using the docx engine-with automatic image fallback for scanned pages.',
         faqs: defaultFaqs.en,
       },
       fr: {
@@ -1112,7 +1112,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'pdf-v-word',
-        title: 'Конвертер PDF в Word (.docx) — Бесплатно и локально',
+        title: 'Конвертер PDF в Word (.docx) - Бесплатно и локально',
         metaDesc: 'Превратите PDF-документы в редактируемые файлы Microsoft Word (.docx) прямо в браузере.',
         h1: 'Конвертировать PDF в Word (.docx)',
         subtitle: 'Создайте редактируемый документ Word без отправки PDF на сервер.',
@@ -1128,7 +1128,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'pdf-to-ppt',
-        title: 'PDF to PowerPoint (.pptx) Converter — Free & Local',
+        title: 'PDF to PowerPoint (.pptx) Converter - Free & Local',
         metaDesc: 'Convert PDF pages into crisp PowerPoint (.pptx) presentation slides directly in your browser.',
         h1: 'Convert PDF to PowerPoint (.pptx)',
         subtitle: 'Turn every PDF page into a clean PowerPoint slide locally.',
@@ -1158,12 +1158,12 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'pdf-v-ppt',
-        title: 'Конвертер PDF в PowerPoint (.pptx) — Бесплатно онлайн',
+        title: 'Конвертер PDF в PowerPoint (.pptx) - Бесплатно онлайн',
         metaDesc: 'Конвертируйте страницы PDF в слайды презентации PowerPoint (.pptx) локально в браузере.',
         h1: 'Конвертировать PDF в PowerPoint (.pptx)',
         subtitle: 'Каждая страница PDF превращается в чёткий слайд презентации без загрузки.',
         answerTitle: 'Как перевести PDF в презентацию PowerPoint (.pptx)?',
-        answerText: 'Выберите PDF — KonvertFile автоматически подберёт пропорции и перенесёт каждую страницу на отдельный слайд .pptx локально.',
+        answerText: 'Выберите PDF - KonvertFile автоматически подберёт пропорции и перенесёт каждую страницу на отдельный слайд .pptx локально.',
         faqs: defaultFaqs.ru,
       },
     },
@@ -1174,7 +1174,7 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'pdf-to-excel',
-        title: 'PDF to Excel (.xlsx) & CSV Converter — Free & Local',
+        title: 'PDF to Excel (.xlsx) & CSV Converter - Free & Local',
         metaDesc: 'Extract PDF table rows into Excel (.xlsx) and CSV spreadsheets locally in your browser.',
         h1: 'Convert PDF to Excel / CSV',
         subtitle: 'Extract rows and columns from PDFs into .xlsx or .csv locally.',
@@ -1204,7 +1204,7 @@ export const TOOLS: ToolDef[] = [
       },
       ru: {
         slug: 'pdf-v-excel',
-        title: 'Конвертер PDF в Excel (.xlsx) и CSV — Бесплатно онлайн',
+        title: 'Конвертер PDF в Excel (.xlsx) и CSV - Бесплатно онлайн',
         metaDesc: 'Извлекайте таблицы из PDF в файлы Excel (.xlsx) и CSV прямо в браузере без загрузки на сервер.',
         h1: 'Конвертировать PDF в Excel / CSV',
         subtitle: 'Переносите таблицы и строки из PDF в .xlsx и .csv локально.',
@@ -1216,14 +1216,14 @@ export const TOOLS: ToolDef[] = [
   },
   {
     id: 'remove-background',
-    component: 'bg-remover',
+    component: 'bg-remove',
     translations: {
       en: {
         slug: 'remove-background',
-        title: 'Free AI Background Remover — 100% Local in Browser',
+        title: 'Free AI Background Remover - 100% Local in Browser',
         metaDesc: 'Remove image backgrounds automatically using AI (MODNet) locally in your browser with zero uploads and free PNG download.',
         h1: 'Remove Image Background (AI)',
-        subtitle: 'Remove photo backgrounds locally on your device — zero uploads, no watermarks.',
+        subtitle: 'Remove photo backgrounds locally on your device - zero uploads, no watermarks.',
         answerTitle: 'How does KonvertFile remove backgrounds without uploading photos?',
         answerText: 'KonvertFile runs the open-source MODNet AI model directly inside your browser using WebAssembly/WebGPU. Your personal portraits and product photos stay 100% on your device and export as transparent or white-background PNG.',
         faqs: defaultFaqs.en,
@@ -1243,17 +1243,17 @@ export const TOOLS: ToolDef[] = [
         title: 'إزالة خلفية الصور بالذكاء الاصطناعي مجاناً (بدون رفع)',
         metaDesc: 'احذف خلفية الصور تلقائياً بالذكاء الاصطناعي داخل متصفحك مجاناً وبجودة عالية.',
         h1: 'إزالة خلفية الصور بالذكاء الاصطناعي',
-        subtitle: 'عزل الخلفية تلقائياً داخل جهازك — بدون رفع وبدون علامة مائية.',
+        subtitle: 'عزل الخلفية تلقائياً داخل جهازك - بدون رفع وبدون علامة مائية.',
         answerTitle: 'كيف يزيل الموقع خلفية الصورة بدون رفعها على الإنترنت؟',
         answerText: 'يقوم KonvertFile بتشغيل نموذج الذكاء الاصطناعي MODNet محلياً داخل متصفحك لعزل الخلفية وتصدير صورة شفافة PNG أو بخلفية بيضاء بأمان تام.',
         faqs: defaultFaqs.ar,
       },
       ru: {
         slug: 'udalit-fon-foto',
-        title: 'Удалить фон с фото онлайн бесплатно — ИИ в браузере',
+        title: 'Удалить фон с фото онлайн бесплатно - ИИ в браузере',
         metaDesc: 'Уберите фон с фотографии автоматически с помощью ИИ локально в браузере без загрузки на сервер.',
         h1: 'Удалить фон с фото (ИИ)',
-        subtitle: 'Локальное удаление фона на вашем устройстве — без водяных знаков.',
+        subtitle: 'Локальное удаление фона на вашем устройстве - без водяных знаков.',
         answerTitle: 'Как убрать фон с фотографии без загрузки на сайт?',
         answerText: 'KonvertFile запускает открытую ИИ-модель MODNet прямо у вас в браузере, аккуратно вырезая объект и сохраняя прозрачный или белый PNG.',
         faqs: defaultFaqs.ru,
@@ -1266,42 +1266,42 @@ export const TOOLS: ToolDef[] = [
     translations: {
       en: {
         slug: 'qr-code-generator',
-        title: 'Free QR Code Generator — Permanent PNG & SVG (No Expiration)',
+        title: 'Free QR Code Generator - Permanent PNG & SVG (No Expiration)',
         metaDesc: 'Create permanent static QR codes for URLs, Wi-Fi passwords, and WhatsApp links with custom colors and logo. Never expires.',
         h1: 'QR Code Generator',
-        subtitle: 'Create permanent URL, Wi-Fi & WhatsApp QR codes with logo — never expires.',
+        subtitle: 'Create permanent URL, Wi-Fi & WhatsApp QR codes with logo - never expires.',
         answerTitle: 'Do KonvertFile QR codes ever expire or require a subscription?',
         answerText: 'Never. Unlike sites that secretly route through tracking links and lock your QR code after 14 days, KonvertFile creates 100% static, permanent QR codes directly in your browser that work forever in PNG and SVG.',
         faqs: defaultFaqs.en,
       },
       fr: {
         slug: 'generateur-qr-code',
-        title: 'Générateur de QR Code Gratuit — Permanent & Sans Expiration',
+        title: 'Générateur de QR Code Gratuit - Permanent & Sans Expiration',
         metaDesc: 'Créez des QR codes statiques permanents pour liens, Wi-Fi et WhatsApp avec logo en PNG et SVG.',
         h1: 'Générateur de QR Code',
-        subtitle: 'QR codes permanents pour liens, Wi-Fi et WhatsApp avec logo — gratuits à vie.',
+        subtitle: 'QR codes permanents pour liens, Wi-Fi et WhatsApp avec logo - gratuits à vie.',
         answerTitle: 'Les QR codes créés expirent-ils après 14 jours ?',
         answerText: 'Jamais. KonvertFile génère des QR codes 100% statiques et permanents directement dans votre navigateur, sans lien de suivi ni abonnement caché.',
         faqs: defaultFaqs.fr,
       },
       ar: {
         slug: 'qr-code-generator',
-        title: 'إنشاء رمز QR مجاناً — دائم بدون انتهاء صلاحية (PNG & SVG)',
+        title: 'إنشاء رمز QR مجاناً - دائم بدون انتهاء صلاحية (PNG & SVG)',
         metaDesc: 'أنشئ رموز QR دائمة للروابط وشبكات الواي فاي وواتساب مع إضافة شعارك مجاناً وبدون اشتراك.',
         h1: 'إنشاء رمز QR دائم',
-        subtitle: 'أنشئ رمز QR للروابط أو الواي فاي أو الواتساب مع شعار — يعمل للأبد.',
+        subtitle: 'أنشئ رمز QR للروابط أو الواي فاي أو الواتساب مع شعار - يعمل للأبد.',
         answerTitle: 'هل تنتهي صلاحية رمز QR بعد مدة؟',
         answerText: 'لا أبداً. ينشئ KonvertFile رموز QR ثابتة ومباشرة داخل متصفحك بدون روابط تتبع، لذا تعمل للأبد مجاناً بصيغة PNG و SVG.',
         faqs: defaultFaqs.ar,
       },
       ru: {
         slug: 'qr-kod-generator',
-        title: 'Генератор QR-кодов бесплатно — Вечные PNG и SVG с логотипом',
+        title: 'Генератор QR-кодов бесплатно - Вечные PNG и SVG с логотипом',
         metaDesc: 'Создавайте вечные статические QR-коды для сайтов, Wi-Fi и WhatsApp с логотипом в PNG и SVG.',
         h1: 'Генератор QR-кодов',
-        subtitle: 'Вечные QR-коды для ссылок, Wi-Fi и WhatsApp с логотипом — без срока действия.',
+        subtitle: 'Вечные QR-коды для ссылок, Wi-Fi и WhatsApp с логотипом - без срока действия.',
         answerTitle: 'Перестанут ли работать созданные QR-коды через 14 дней?',
-        answerText: 'Никогда. KonvertFile генерирует 100% статические QR-коды локально в браузере без скрытых редиректов и подписок — они работают вечно.',
+        answerText: 'Никогда. KonvertFile генерирует 100% статические QR-коды локально в браузере без скрытых редиректов и подписок - они работают вечно.',
         faqs: defaultFaqs.ru,
       },
     },
