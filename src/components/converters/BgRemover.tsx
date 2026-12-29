@@ -3,18 +3,20 @@ import { Upload, Download } from 'lucide-react';
 import ToolFrame from './ToolFrame';
 import type { Lang } from '../../data/tools';
 
-let modnetPromise: Promise<any> | null = null;
+let ormbgPromise: Promise<any> | null = null;
 
 async function getSegmenter() {
-  if (!modnetPromise) {
-    modnetPromise = (async () => {
+  if (!ormbgPromise) {
+    ormbgPromise = (async () => {
       const cdnUrl = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/+esm';
       const { pipeline, env } = await import(/* @vite-ignore */ cdnUrl);
       env.allowLocalModels = false;
-      return pipeline('background-removal', 'Xenova/modnet');
+      return pipeline('background-removal', 'onnx-community/ormbg-ONNX', {
+        dtype: 'q8',
+      });
     })();
   }
-  return modnetPromise;
+  return ormbgPromise;
 }
 
 const TXT: Record<Lang, {
@@ -29,11 +31,11 @@ const TXT: Record<Lang, {
 }> = {
   en: {
     select: 'Select photo',
-    hint: 'Remove photo backgrounds locally using AI (MODNet) - 0 bytes uploaded',
+    hint: 'Remove photo backgrounds locally using AI (ORMBG) - 0 bytes uploaded',
     bgLabel: 'Background',
     transparent: 'Transparent',
     white: 'White',
-    loadingModel: 'Loading AI model (first time only, ~13 MB)...',
+    loadingModel: 'Loading AI model (first time only, ~45 MB)...',
     processing: 'Removing background locally...',
     download: 'Download PNG',
   },
@@ -43,7 +45,7 @@ const TXT: Record<Lang, {
     bgLabel: 'Arrière-plan',
     transparent: 'Transparent',
     white: 'Blanc',
-    loadingModel: 'Chargement du modèle IA (~13 Mo, 1ère fois)...',
+    loadingModel: 'Chargement du modèle IA (~45 Mo, 1ère fois)...',
     processing: 'Suppression en cours...',
     download: 'Télécharger PNG',
   },
@@ -53,7 +55,7 @@ const TXT: Record<Lang, {
     bgLabel: 'الخلفية',
     transparent: 'شفافة',
     white: 'بيضاء',
-    loadingModel: 'جاري تحميل نموذج الذكاء الاصطناعي (~13 MB لأول مرة)...',
+    loadingModel: 'جاري تحميل نموذج الذكاء الاصطناعي (~45 MB لأول مرة)...',
     processing: 'جاري إزالة الخلفية محلياً...',
     download: 'تنزيل PNG',
   },
@@ -63,7 +65,7 @@ const TXT: Record<Lang, {
     bgLabel: 'Фон',
     transparent: 'Прозрачный',
     white: 'Белый',
-    loadingModel: 'Загрузка ИИ-модели (~13 МБ, только 1-й раз)...',
+    loadingModel: 'Загрузка ИИ-модели (~45 МБ, только 1-й раз)...',
     processing: 'Удаление фона...',
     download: 'Скачать PNG',
   },
@@ -108,7 +110,7 @@ export default function BgRemover({ lang = 'en' }: { lang?: Lang }) {
 
     try {
       const srcUrl = URL.createObjectURL(file);
-      setStatus(modnetPromise ? t.processing : t.loadingModel);
+      setStatus(ormbgPromise ? t.processing : t.loadingModel);
       const segmenter = await getSegmenter();
       setStatus(t.processing);
       const output = await segmenter(srcUrl);
@@ -121,7 +123,7 @@ export default function BgRemover({ lang = 'en' }: { lang?: Lang }) {
       await renderOutput(rawUrl, bgColor);
       setStatus('');
     } catch {
-      modnetPromise = null;
+      ormbgPromise = null;
       setError('Could not process image. Make sure your browser supports WebAssembly.');
       setStatus('');
     } finally {
@@ -135,7 +137,7 @@ export default function BgRemover({ lang = 'en' }: { lang?: Lang }) {
   }
 
   return (
-    <ToolFrame engineLabel="modnet-ai.local" accent="orange" lang={lang}>
+    <ToolFrame engineLabel="ormbg-ai.local" accent="orange" lang={lang}>
       <div className="flex flex-wrap items-center gap-3 pb-4 mb-4 border-b border-zinc-100 text-xs font-medium">
         <span className="text-zinc-500">{t.bgLabel}:</span>
         {([
