@@ -8,7 +8,8 @@ let modnetPromise: Promise<any> | null = null;
 async function getSegmenter() {
   if (!modnetPromise) {
     modnetPromise = (async () => {
-      const { pipeline, env } = await import('@huggingface/transformers');
+      const cdnUrl = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/+esm';
+      const { pipeline, env } = await import(/* @vite-ignore */ cdnUrl);
       env.allowLocalModels = false;
       return pipeline('background-removal', 'Xenova/modnet');
     })();
