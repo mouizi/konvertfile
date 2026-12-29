@@ -42,10 +42,10 @@ const editorPromo = {
 }[lang];
 
 const catLabels = {
-  en: { all: 'All', pdf: 'PDF', image: 'Images', media: 'Audio & Video', ocr: 'OCR' },
-  fr: { all: 'Tous', pdf: 'PDF', image: 'Images', media: 'Audio & Vidéo', ocr: 'OCR' },
-  ar: { all: 'الكل', pdf: 'PDF', image: 'الصور', media: 'صوت وفيديو', ocr: 'OCR' },
-  ru: { all: 'Все', pdf: 'PDF', image: 'Картинки', media: 'Аудио и видео', ocr: 'OCR' },
+  en: { all: 'All', pdf: 'PDF', image: 'Images', media: 'Audio & Video', ocr: 'OCR', qr: 'QR' },
+  fr: { all: 'Tous', pdf: 'PDF', image: 'Images', media: 'Audio & Vidéo', ocr: 'OCR', qr: 'QR' },
+  ar: { all: 'الكل', pdf: 'PDF', image: 'الصور', media: 'صوت وفيديو', ocr: 'OCR', qr: 'QR' },
+  ru: { all: 'Все', pdf: 'PDF', image: 'Картинки', media: 'Аудио и видео', ocr: 'OCR', qr: 'QR' },
 }[lang];
 
 function getCategory(component: string) {
@@ -69,6 +69,9 @@ function getCategory(component: string) {
   }
   if (component === 'pdf-ocr') {
     return { group: 'ocr', label: 'OCR', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
+  }
+  if (component === 'qr-generator') {
+    return { group: 'qr', label: 'QR', badge: 'bg-amber-50 text-amber-800 border-amber-200', border: 'hover:border-amber-400' };
   }
   if (component === 'mp4-to-mp3') {
     return { group: 'media', label: 'AUDIO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
@@ -135,13 +138,16 @@ function getCategory(component: string) {
           {catLabels.pdf} (14)
         </button>
         <button type="button" data-filter="image" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
-          {catLabels.image} (7)
+          {catLabels.image} (8)
         </button>
         <button type="button" data-filter="media" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
           {catLabels.media} (2)
         </button>
         <button type="button" data-filter="ocr" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
           {catLabels.ocr} (1)
+        </button>
+        <button type="button" data-filter="qr" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
+          {catLabels.qr} (1)
         </button>
       </div>
     </div>

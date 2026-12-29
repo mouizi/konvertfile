@@ -17,6 +17,8 @@
     "@embedpdf/viewer-react": "^3.6.0",
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
+    "@huggingface/transformers": "^4.4.0",
+    "@liquid-js/qr-code-styling": "^5.7.2",
     "@pdfsmaller/pdf-encrypt": "^1.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.3",

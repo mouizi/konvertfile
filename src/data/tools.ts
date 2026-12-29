@@ -21,6 +21,8 @@ export interface ToolDef {
   component:
     | 'image'
     | 'image-resize'
+    | 'bg-remover'
+    | 'qr-generator'
     | 'pdf-merge'
     | 'pdf-split'
     | 'pdf-sign'
@@ -1208,6 +1210,98 @@ export const TOOLS: ToolDef[] = [
         subtitle: 'Переносите таблицы и строки из PDF в .xlsx и .csv локально.',
         answerTitle: 'Как перенести таблицу из PDF в Excel без отправки файла на сайт?',
         answerText: 'KonvertFile группирует текстовые элементы по строкам и колонкам прямо в браузере, показывая предпросмотр и выгружая готовый .xlsx или .csv.',
+        faqs: defaultFaqs.ru,
+      },
+    },
+  },
+  {
+    id: 'remove-background',
+    component: 'bg-remover',
+    translations: {
+      en: {
+        slug: 'remove-background',
+        title: 'Free AI Background Remover — 100% Local in Browser',
+        metaDesc: 'Remove image backgrounds automatically using AI (MODNet) locally in your browser with zero uploads and free PNG download.',
+        h1: 'Remove Image Background (AI)',
+        subtitle: 'Remove photo backgrounds locally on your device — zero uploads, no watermarks.',
+        answerTitle: 'How does KonvertFile remove backgrounds without uploading photos?',
+        answerText: 'KonvertFile runs the open-source MODNet AI model directly inside your browser using WebAssembly/WebGPU. Your personal portraits and product photos stay 100% on your device and export as transparent or white-background PNG.',
+        faqs: defaultFaqs.en,
+      },
+      fr: {
+        slug: 'supprimer-fond-image',
+        title: 'Supprimer le Fond d’une Image par IA (Gratuit & Local)',
+        metaDesc: 'Détourez vos photos automatiquement par IA directement dans le navigateur sans rien envoyer.',
+        h1: 'Supprimer le Fond (IA)',
+        subtitle: 'Détourage photo par IA 100% local sur votre appareil, sans filigrane.',
+        answerTitle: 'Comment supprimer l’arrière-plan d’une photo sans l’envoyer en ligne ?',
+        answerText: 'KonvertFile exécute le modèle IA MODNet localement dans votre navigateur : vos portraits et photos produits ne quittent jamais votre appareil.',
+        faqs: defaultFaqs.fr,
+      },
+      ar: {
+        slug: 'remove-background',
+        title: 'إزالة خلفية الصور بالذكاء الاصطناعي مجاناً (بدون رفع)',
+        metaDesc: 'احذف خلفية الصور تلقائياً بالذكاء الاصطناعي داخل متصفحك مجاناً وبجودة عالية.',
+        h1: 'إزالة خلفية الصور بالذكاء الاصطناعي',
+        subtitle: 'عزل الخلفية تلقائياً داخل جهازك — بدون رفع وبدون علامة مائية.',
+        answerTitle: 'كيف يزيل الموقع خلفية الصورة بدون رفعها على الإنترنت؟',
+        answerText: 'يقوم KonvertFile بتشغيل نموذج الذكاء الاصطناعي MODNet محلياً داخل متصفحك لعزل الخلفية وتصدير صورة شفافة PNG أو بخلفية بيضاء بأمان تام.',
+        faqs: defaultFaqs.ar,
+      },
+      ru: {
+        slug: 'udalit-fon-foto',
+        title: 'Удалить фон с фото онлайн бесплатно — ИИ в браузере',
+        metaDesc: 'Уберите фон с фотографии автоматически с помощью ИИ локально в браузере без загрузки на сервер.',
+        h1: 'Удалить фон с фото (ИИ)',
+        subtitle: 'Локальное удаление фона на вашем устройстве — без водяных знаков.',
+        answerTitle: 'Как убрать фон с фотографии без загрузки на сайт?',
+        answerText: 'KonvertFile запускает открытую ИИ-модель MODNet прямо у вас в браузере, аккуратно вырезая объект и сохраняя прозрачный или белый PNG.',
+        faqs: defaultFaqs.ru,
+      },
+    },
+  },
+  {
+    id: 'qr-code-generator',
+    component: 'qr-generator',
+    translations: {
+      en: {
+        slug: 'qr-code-generator',
+        title: 'Free QR Code Generator — Permanent PNG & SVG (No Expiration)',
+        metaDesc: 'Create permanent static QR codes for URLs, Wi-Fi passwords, and WhatsApp links with custom colors and logo. Never expires.',
+        h1: 'QR Code Generator',
+        subtitle: 'Create permanent URL, Wi-Fi & WhatsApp QR codes with logo — never expires.',
+        answerTitle: 'Do KonvertFile QR codes ever expire or require a subscription?',
+        answerText: 'Never. Unlike sites that secretly route through tracking links and lock your QR code after 14 days, KonvertFile creates 100% static, permanent QR codes directly in your browser that work forever in PNG and SVG.',
+        faqs: defaultFaqs.en,
+      },
+      fr: {
+        slug: 'generateur-qr-code',
+        title: 'Générateur de QR Code Gratuit — Permanent & Sans Expiration',
+        metaDesc: 'Créez des QR codes statiques permanents pour liens, Wi-Fi et WhatsApp avec logo en PNG et SVG.',
+        h1: 'Générateur de QR Code',
+        subtitle: 'QR codes permanents pour liens, Wi-Fi et WhatsApp avec logo — gratuits à vie.',
+        answerTitle: 'Les QR codes créés expirent-ils après 14 jours ?',
+        answerText: 'Jamais. KonvertFile génère des QR codes 100% statiques et permanents directement dans votre navigateur, sans lien de suivi ni abonnement caché.',
+        faqs: defaultFaqs.fr,
+      },
+      ar: {
+        slug: 'qr-code-generator',
+        title: 'إنشاء رمز QR مجاناً — دائم بدون انتهاء صلاحية (PNG & SVG)',
+        metaDesc: 'أنشئ رموز QR دائمة للروابط وشبكات الواي فاي وواتساب مع إضافة شعارك مجاناً وبدون اشتراك.',
+        h1: 'إنشاء رمز QR دائم',
+        subtitle: 'أنشئ رمز QR للروابط أو الواي فاي أو الواتساب مع شعار — يعمل للأبد.',
+        answerTitle: 'هل تنتهي صلاحية رمز QR بعد مدة؟',
+        answerText: 'لا أبداً. ينشئ KonvertFile رموز QR ثابتة ومباشرة داخل متصفحك بدون روابط تتبع، لذا تعمل للأبد مجاناً بصيغة PNG و SVG.',
+        faqs: defaultFaqs.ar,
+      },
+      ru: {
+        slug: 'qr-kod-generator',
+        title: 'Генератор QR-кодов бесплатно — Вечные PNG и SVG с логотипом',
+        metaDesc: 'Создавайте вечные статические QR-коды для сайтов, Wi-Fi и WhatsApp с логотипом в PNG и SVG.',
+        h1: 'Генератор QR-кодов',
+        subtitle: 'Вечные QR-коды для ссылок, Wi-Fi и WhatsApp с логотипом — без срока действия.',
+        answerTitle: 'Перестанут ли работать созданные QR-коды через 14 дней?',
+        answerText: 'Никогда. KonvertFile генерирует 100% статические QR-коды локально в браузере без скрытых редиректов и подписок — они работают вечно.',
         faqs: defaultFaqs.ru,
       },
     },

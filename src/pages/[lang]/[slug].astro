@@ -19,6 +19,8 @@ import PdfToText from '../../components/converters/PdfToText';
 import PdfToWord from '../../components/converters/PdfToWord';
 import PdfToPpt from '../../components/converters/PdfToPpt';
 import PdfToExcel from '../../components/converters/PdfToExcel';
+import QrGenerator from '../../components/converters/QrGenerator';
+import BgRemover from '../../components/converters/BgRemover';
 import InstallBanner from '../../components/InstallBanner';
 
 export function getStaticPaths() {
@@ -203,7 +205,6 @@ const labels = {
         </div>
       </div>
 
-      <!-- Mobile Quick Navigation Bar -->
       <nav class="md:hidden border-t border-zinc-100 px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-medium text-zinc-600">
         <a href={`${homeBase}?cat=pdf`} class="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200 shrink-0">{navText.pdf}</a>
         <a href={`${homeBase}?cat=image`} class="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200 shrink-0">{navText.img}</a>
@@ -226,6 +227,12 @@ const labels = {
       )}
       {tool.component === 'image-resize' && (
         <ImageResizer client:load lang={lang} />
+      )}
+      {tool.component === 'bg-remove' && (
+        <BgRemover client:load lang={lang} />
+      )}
+      {tool.component === 'qr-generator' && (
+        <QrGenerator client:load lang={lang} />
       )}
       {tool.component === 'pdf-merge' && (
         <PdfTools client:load mode="merge" lang={lang} />

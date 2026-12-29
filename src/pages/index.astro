@@ -29,6 +29,9 @@ function getCategory(component: string) {
   if (component === 'pdf-ocr') {
     return { group: 'ocr', label: 'OCR', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
   }
+  if (component === 'qr-generator') {
+    return { group: 'qr', label: 'QR', badge: 'bg-amber-50 text-amber-800 border-amber-200', border: 'hover:border-amber-400' };
+  }
   if (component === 'mp4-to-mp3') {
     return { group: 'media', label: 'AUDIO', badge: 'bg-teal-50 text-teal-700 border-teal-200', border: 'hover:border-teal-400' };
   }
@@ -96,13 +99,16 @@ function getCategory(component: string) {
           PDF (14)
         </button>
         <button type="button" data-filter="image" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
-          Images (7)
+          Images (8)
         </button>
         <button type="button" data-filter="media" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
           Audio &amp; Video (2)
         </button>
         <button type="button" data-filter="ocr" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
           OCR (1)
+        </button>
+        <button type="button" data-filter="qr" class="cat-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-zinc-600 border border-zinc-200 hover:border-zinc-400 cursor-pointer transition shrink-0">
+          QR (1)
         </button>
       </div>
     </div>
